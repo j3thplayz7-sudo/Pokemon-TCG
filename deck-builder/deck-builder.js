@@ -164,6 +164,7 @@ function updateDeckCount() {
 }
 
 
+
 function saveDeck() {
     const totalCards = playerDeck.reduce(
         (total, card) => total + card.quantity,
@@ -175,13 +176,42 @@ function saveDeck() {
         return;
     }
 
+    // Save the player's deck
     localStorage.setItem(
         "myGameDeck",
         JSON.stringify(playerDeck)
     );
 
-    alert("Your deck has been saved!");
+    // Set this deck as the active deck
+    localStorage.setItem(
+        "myGameActiveDeck",
+        JSON.stringify(playerDeck)
+    );
+
+    // Update the active deck status
+    updateActiveDeckStatus();
+
+    alert("Your deck is now saved and active!");
 }
+
+
+// Display whether the player has an active deck
+function updateActiveDeckStatus() {
+    const activeDeck = JSON.parse(
+        localStorage.getItem("myGameActiveDeck") || "null"
+    );
+
+    const status = document.getElementById("active-deck-status");
+
+    if (activeDeck && activeDeck.length > 0) {
+        status.textContent = "✓ Active Deck";
+        status.classList.add("active");
+    } else {
+        status.textContent = "No Active Deck";
+        status.classList.remove("active");
+    }
+}
+
 
 
 // Return to the main menu
@@ -190,6 +220,6 @@ function goBack() {
 }
 
 
-// Display everything when the page loads
 displayCollection();
 displayDeck();
+updateActiveDeckStatus();

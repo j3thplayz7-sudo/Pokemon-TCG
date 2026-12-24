@@ -22,19 +22,28 @@
             <p>Build your deck using cards from your collection.</p>
         </header>
 
-        <!-- Deck information -->
+        
+        
         <section class="deck-info">
-            <h2>My Deck</h2>
+            <div>
+                <h2>My Deck</h2>
 
-            <p>
-                Cards in Deck:
-                <span id="deck-count">0</span>
-            </p>
+                <p>
+                    Cards in Deck:
+                    <span id="deck-count">0 / 20</span>
+                </p>
+
+                <p id="active-deck-status">
+                    No Active Deck
+                </p>
+            </div>
 
             <button id="save-deck-button" onclick="saveDeck()">
-                Save Deck
+                Save & Set as Active Deck
             </button>
         </section>
+
+
 
         <!-- Selected cards -->
         <section class="deck-section">

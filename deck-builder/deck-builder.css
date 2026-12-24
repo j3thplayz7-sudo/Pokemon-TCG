@@ -155,6 +155,24 @@ button:hover {
     background: #59628e;
 }
 
+
+/* Active deck status */
+#active-deck-status {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffd166;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+#active-deck-status.active {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
 /* Mobile layout */
 @media (max-width: 600px) {
     .deck-builder-screen {
