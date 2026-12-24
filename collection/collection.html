@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Collection</title>
+
+    <!-- Connect the CSS file -->
+    <link rel="stylesheet" href="collection.css">
+</head>
+
+<body>
+
+    <main class="collection-screen">
+
+        <!-- Page heading -->
+        <p class="section-label">YOUR PERSONAL LIBRARY</p>
+
+        <h1>My Collection</h1>
+
+        <p class="description">
+            View and manage all the cards you have collected!
+        </p>
+
+        <!-- Collection statistics -->
+        <div class="collection-stats">
+
+            <div class="stat-box">
+                <h2 id="total-cards">0</h2>
+                <p>Unique Cards</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="total-quantity">0</h2>
+                <p>Total Cards Owned</p>
+            </div>
+
+        </div>
+
+        <!-- CARD SEARCH BAR -->
+        <div class="collection-search">
+            <input
+                type="text"
+                id="card-search"
+                placeholder="Search for a card..."
+                oninput="searchCards()"
+            >
+        </div>
+
+
+        <!-- CARD RARITY FILTERS -->
+        <div class="collection-filters">
+
+            <button class="filter-button active"
+                onclick="filterCards('all')">
+                All
+            </button>
+
+            <button class="filter-button"
+                onclick="filterCards('common')">
+                Common
+            </button>
+
+            <button class="filter-button"
+                onclick="filterCards('rare')">
+                Rare
+            </button>
+
+            <button class="filter-button"
+                onclick="filterCards('epic')">
+                Epic
+            </button>
+
+            <button class="filter-button"
+                onclick="filterCards('legendary')">
+                Legendary
+            </button>
+
+        </div>
+
+
+
+        <!-- Card collection -->
+        <div id="collection-container" class="collection-container">
+
+            <!-- Collected cards will appear here -->
+
+        </div>
+
+        <!-- Empty collection message -->
+        <p id="empty-message" class="hidden">
+            You haven't collected any cards yet!
+            Open some booster packs to get started.
+        </p>
+
+        <!-- Back to menu -->
+        <button class="back-button"
+            onclick="window.location.href='../index.html'">
+            ← Back to Menu
+        </button>
+
+    </main>
+
+    <!-- Connect JavaScript -->
+    <script src="collection.js"></script>
+
+</body>
+</html>

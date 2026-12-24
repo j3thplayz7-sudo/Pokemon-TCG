@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booster Packs</title>
+
+    <link rel="stylesheet" href="booster-packs.css">
+</head>
+
+<body>
+
+    <main class="packs-screen">
+
+        <p class="section-label">BUILD YOUR COLLECTION</p>
+
+        <h1>Booster Packs</h1>
+
+        <p class="description">
+            Open packs and discover new cards!
+        </p>
+
+        <!-- PLAYER COIN BALANCE -->
+        <div class="coin-display">
+            <span>🪙 Your Coins:</span>
+            <span id="coin-balance">1,000</span>
+        </div>
+
+        <div class="packs-container">
+
+            <div class="pack-card">
+                <div class="pack-image standard-pack">
+                    <span>STANDARD</span>
+                </div>
+
+                <h2>Standard Pack</h2>
+
+                <p>A basic pack containing random cards.</p>
+
+                <p class="pack-price">🪙 100 Coins</p>
+
+                <button onclick="openPack('standard')">
+                    Open Pack
+                </button>
+            </div>
+
+            <div class="pack-card">
+                <div class="pack-image premium-pack">
+                    <span>PREMIUM</span>
+                </div>
+
+                <h2>Premium Pack</h2>
+
+                <p>A special pack with improved rewards.</p>
+
+                <p class="pack-price">🪙 300 Coins</p>
+
+                <button onclick="openPack('premium')">
+                    Open Pack
+                </button>
+            </div>
+
+            <div class="pack-card">
+                <div class="pack-image special-pack">
+                    <span>SPECIAL</span>
+                </div>
+
+                <h2>Special Pack</h2>
+
+                <p>Discover cards from special themes.</p>
+
+                <p class="pack-price">🪙 500 Coins</p>
+
+                <button onclick="openPack('special')">
+                    Open Pack
+                </button>
+            </div>
+
+        </div>
+
+        <!-- PACK OPENING AREA -->
+        <div id="pack-opening-area" class="hidden">
+
+            <h2>Your Pack Contents!</h2>
+
+            <p id="pack-message">
+                You discovered these cards!
+            </p>
+
+            <div id="revealed-cards" class="revealed-cards">
+                <!-- Random cards will appear here -->
+            </div>
+
+            <button class="back-button" onclick="closePack()">
+                Back to Packs
+            </button>
+
+        </div>
+
+
+        <button class="back-button"
+            onclick="window.location.href='../index.html'">
+            ← Back to Menu
+        </button>
+
+    </main>
+
+    <script src="booster-packs.js"></script>
+
+</body>
+</html>

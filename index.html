@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Game</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">MY GAME</div>
+
+        <div class="player-profile">
+
+            <div class="profile-icon" id="profile-icon">P</div>
+
+            <div class="profile-info">
+                <span id="player-name">Player</span>
+                <small id="player-level">Level 1</small>
+            </div>
+
+            <button class="edit-profile-button"
+                onclick="openProfile()">
+                Edit Profile
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PROFILE SCREEN -->
+    <div id="profile-screen" class="screen hidden">
+
+        <p class="section-label">YOUR ACCOUNT</p>
+
+        <h1>Player Profile</h1>
+
+        <p class="description">
+            Customise your player identity.
+        </p>
+
+        <div class="profile-form">
+
+            <!-- PLAYER PROGRESSION -->
+            <div class="progression-section">
+
+                <h2>Player Progress</h2>
+
+                <div class="level-info">
+                    <span id="current-level">Level 1</span>
+                    <span id="xp-text">0 / 100 XP</span>
+                </div>
+
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xp-fill"></div>
+                </div>
+
+                <!-- TEMPORARY XP TEST BUTTON -->
+                <button class="menu-button primary"
+                    onclick="addXP(25)">
+                    Test: Earn 25 XP
+                </button>
+
+            </div>
+
+            <!-- USERNAME INPUT -->
+            <label for="username-input">
+                Choose your username
+            </label>
+
+            <input
+                type="text"
+                id="username-input"
+                placeholder="Enter your username"
+                maxlength="16"
+            >
+
+            <p id="profile-message"></p>
+
+            <button class="menu-button primary"
+                onclick="saveProfile()">
+                Save Username
+            </button>
+
+            <button class="back-button"
+                onclick="showScreen('main-menu')">
+                ← Back to Menu
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MENU SCREEN -->
+    <div id="main-menu" class="screen">
+
+        <!-- WELCOME SECTION -->
+        <div class="welcome-section">
+
+            <p class="section-label">
+                YOUR ADVENTURE STARTS HERE
+            </p>
+
+            <h1 class="game-title">MY GAME</h1>
+
+            <h2 class="welcome-message">
+                Welcome back,
+                <span id="welcome-name">Player</span>!
+            </h2>
+
+            <p class="description">
+                Build your collection, explore new challenges,
+                and become a legendary player.
+            </p>
+
+        </div>
+
+        <!-- PLAYER STATISTICS -->
+        <div class="player-stats">
+
+            <div class="stat-card">
+                <span class="stat-label">PLAYER LEVEL</span>
+                <h2 id="menu-level">Level 1</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">TOTAL XP</span>
+                <h2 id="menu-xp">0 XP</h2>
+            </div>
+
+        </div>
+
+        <!-- MENU BUTTONS -->
+        <div class="menu-buttons">
+
+            <button class="menu-button primary"
+                onclick="showScreen('play-screen')">
+                ▶ Play Game
+            </button>
+
+            <button class="menu-button"
+                onclick="window.location.href='booster-packs/booster-packs.html'">
+                Booster Packs
+            </button>
+
+            <button class="menu-button"
+                onclick="window.location.href='collection/collection.html'">
+                My Collection
+            </button>
+
+            <button class="menu-button"
+                onclick="showScreen('battle-screen')">
+                Battle
+            </button>
+
+            <button class="menu-button"
+                onclick="showScreen('settings-screen')">
+                ⚙ Settings
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- PLAY SCREEN -->
+    <div id="play-screen" class="screen hidden">
+
+        <p class="section-label">YOUR ADVENTURE</p>
+
+        <h1>Play Game</h1>
+
+        <p class="description">
+            Your main game experience will go here.
+        </p>
+
+        <button class="back-button"
+            onclick="showScreen('main-menu')">
+            ← Back to Menu
+        </button>
+
+    </div>
+
+
+    <!-- BOOSTER PACKS SCREEN -->
+    <div id="packs-screen" class="screen hidden">
+
+        <p class="section-label">DISCOVER SOMETHING NEW</p>
+
+        <h1>Booster Packs</h1>
+
+        <p class="description">
+            New rewards and discoveries await.
+        </p>
+
+        <button class="back-button"
+            onclick="showScreen('main-menu')">
+            ← Back to Menu
+        </button>
+
+    </div>
+
+
+    <!-- COLLECTION SCREEN -->
+    <div id="collection-screen" class="screen hidden">
+
+        <p class="section-label">YOUR PROGRESS</p>
+
+        <h1>My Collection</h1>
+
+        <p class="description">
+            Your collected items will appear here.
+        </p>
+
+        <button class="back-button"
+            onclick="showScreen('main-menu')">
+            ← Back to Menu
+        </button>
+
+    </div>
+
+
+    <!-- BATTLE SCREEN -->
+    <div id="battle-screen" class="screen hidden">
+
+        <p class="section-label">CHALLENGE YOURSELF</p>
+
+        <h1>Battle</h1>
+
+        <p class="description">
+            Your challenges and battles will go here.
+        </p>
+
+        <button class="back-button"
+            onclick="showScreen('main-menu')">
+            ← Back to Menu
+        </button>
+
+    </div>
+
+    <!-- SETTINGS SCREEN -->
+    <div id="settings-screen" class="screen hidden">
+
+        <p class="section-label">CUSTOMISE YOUR EXPERIENCE</p>
+
+        <h1>Game Settings</h1>
+
+        <p class="description">
+            Adjust your game preferences.
+        </p>
+
+        <div class="settings-container">
+
+            <div class="setting-option">
+                <div>
+                    <h3>Sound Effects</h3>
+                    <p>Enable or disable game sounds.</p>
+                </div>
+
+                <input type="checkbox" id="sound-toggle" checked onchange="saveSettings()">
+            </div>
+
+            <div class="setting-option">
+                <div>
+                    <h3>Animations</h3>
+                    <p>Enable or disable visual animations.</p>
+                </div>
+
+                <input type="checkbox" id="animation-toggle" checked onchange="saveSettings()">
+            </div>
+
+        </div>
+
+        <button class="back-button" onclick="resetSettings()">
+            Reset Settings
+        </button>
+
+        <button class="back-button"
+            onclick="showScreen('main-menu')">
+            ← Back to Menu
+        </button>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
