@@ -179,12 +179,19 @@ function addCardsToCollection(cards) {
 
         if (existingCard) {
 
-            // Increase the quantity if it already exists
+            // Increase the quantity
             existingCard.quantity++;
+
+            // Update its stats if they are missing
+            existingCard.attack = card.attack;
+            existingCard.hp = card.hp;
+
+            // Update its description if needed
+            existingCard.description = card.description;
 
         } else {
 
-            // Add the card to the collection for the first time
+            // Add the new card with all its information
             collection.push({
                 ...card,
                 quantity: 1

@@ -114,9 +114,8 @@ savedDeck.forEach(card => {
     for (let i = 0; i < Number(card.quantity || 1); i++) {
 
         playerDeck.push({
-            name: card.name,
-            rarity: card.rarity,
-            description: card.description
+            ...card,
+            quantity: 1
         });
     }
 });
@@ -133,9 +132,21 @@ let opponentDeck = [];
 
 for (let i = 0; i < 20; i++) {
 
+    const rarity = ["common", "rare", "epic", "legendary"][i % 4];
+
+    // Give cards different stats depending on rarity.
+    const stats = {
+        common: { attack: 20, hp: 60 },
+        rare: { attack: 35, hp: 80 },
+        epic: { attack: 50, hp: 100 },
+        legendary: { attack: 70, hp: 130 }
+    };
+
     opponentDeck.push({
         name: opponent.cards[i % opponent.cards.length],
-        rarity: ["common", "rare", "epic", "legendary"][i % 4]
+        rarity: rarity,
+        attack: stats[rarity].attack,
+        hp: stats[rarity].hp
     });
 }
 
@@ -193,11 +204,12 @@ function displayPlayerHand() {
             cardElement.classList.add("selected");
         }
 
-        cardElement.innerHTML = `
-            <h3></h3>
-            <p>Rarity: <span></span></p>
-            <p>Strength: ${getCardStrength(card)}</p>
-        `;
+    cardElement.innerHTML = `
+        <h3></h3>
+        <p>Rarity: <span></span></p>
+        <p>⚔️ ATK: ${card.attack}</p>
+        <p>❤️ HP: ${card.hp}</p>
+    `;
 
         cardElement.querySelector("h3").textContent = card.name;
         cardElement.querySelector("span").textContent = card.rarity;
@@ -211,26 +223,46 @@ function displayPlayerHand() {
 }
 
 
-// Display a card on the battlefield.
+// Display a card on the battlefield
 function displayFieldCard(containerId, card) {
 
+    // Find the battlefield container
     const container = document.getElementById(containerId);
 
+    // Check that the container exists
+    if (!container) {
+        console.error("Battlefield container not found:", containerId);
+        return;
+    }
+
+    // Clear the previous card
     container.innerHTML = "";
 
+    // Create the card element
     const cardElement = document.createElement("div");
     cardElement.className = "field-card";
 
+    // Create and display the card name
     const heading = document.createElement("h3");
     heading.textContent = card.name;
 
-    const strength = document.createElement("p");
-    strength.textContent = "Strength: " + getCardStrength(card);
+    // Create and display attack
+    const attack = document.createElement("p");
+    attack.textContent = "⚔️ ATK: " + (card.attack ?? "Unknown");
 
+    // Create and display HP
+    const hp = document.createElement("p");
+    hp.textContent = "❤️ HP: " + (card.hp ?? "Unknown");
+
+    // Add everything to the card
     cardElement.appendChild(heading);
-    cardElement.appendChild(strength);
+    cardElement.appendChild(attack);
+    cardElement.appendChild(hp);
 
+    // Add the card to the battlefield
     container.appendChild(cardElement);
+
+    console.log("Card displayed successfully:", card.name);
 }
 
 

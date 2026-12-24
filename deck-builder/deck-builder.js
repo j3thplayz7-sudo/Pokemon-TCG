@@ -71,6 +71,8 @@ function displayDeck() {
             <h3>${card.name}</h3>
             <p>${card.rarity}</p>
             <p>${card.description}</p>
+            <p>⚔️ ATK: ${card.attack ?? 0}</p>
+            <p>❤️ HP: ${card.hp ?? 0}</p>
             <p class="card-quantity">
                 In Deck: ${card.quantity}
             </p>

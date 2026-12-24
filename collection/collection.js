@@ -24,6 +24,7 @@ function loadCollection() {
 }
 
 
+
 // Display cards based on the selected filter
 function displayCollection() {
 
@@ -69,7 +70,6 @@ function displayCollection() {
         card.name.toLowerCase().includes(searchText)
     );
 
-
     // Sort cards by the selected option
     const rarityOrder = {
         common: 1,
@@ -100,7 +100,6 @@ function displayCollection() {
 
     });
 
-
     // Show a message if no cards match the filter
     if (filteredCards.length === 0) {
 
@@ -130,6 +129,13 @@ function displayCollection() {
             </p>
 
             <p>${card.description}</p>
+            <p>⚔️ ATK: ${card.attack ?? 0}</p>
+            <p>❤️ HP: ${card.hp ?? 0}</p>
+
+            <div class="card-stats">
+                <span>⚔️ ATK: ${card.attack ?? 0}</span>
+                <span>❤️ HP: ${card.hp ?? 0}</span>
+            </div>
 
             <p><strong>Owned: ${card.quantity}</strong></p>
         `;
@@ -144,6 +150,7 @@ function displayCollection() {
 
     });
 }
+
 
 
 // Change the selected rarity filter
