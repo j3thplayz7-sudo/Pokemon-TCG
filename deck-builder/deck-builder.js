@@ -1,3 +1,6 @@
+// Maximum number of cards allowed in a deck
+const MAX_DECK_SIZE = 20;
+
 
 // Load the player's collection
 let playerCollection = JSON.parse(
@@ -91,6 +94,18 @@ function addToDeck(cardName) {
 
     if (!ownedCard) return;
 
+
+    // Check whether the deck is already full
+    const totalCards = playerDeck.reduce(
+        (total, card) => total + card.quantity,
+        0
+    );
+
+    if (totalCards >= MAX_DECK_SIZE) {
+        alert("Your deck is full! You can only have 20 cards.");
+        return;
+    }
+
     const deckCard = playerDeck.find(
         card => card.name === cardName
     );
@@ -138,19 +153,28 @@ function removeFromDeck(cardName) {
 }
 
 
-// Update the number of cards in the deck
 function updateDeckCount() {
     const totalCards = playerDeck.reduce(
         (total, card) => total + card.quantity,
         0
     );
 
-    document.getElementById("deck-count").textContent = totalCards;
+    document.getElementById("deck-count").textContent =
+        `${totalCards} / ${MAX_DECK_SIZE}`;
 }
 
 
-// Save the deck
 function saveDeck() {
+    const totalCards = playerDeck.reduce(
+        (total, card) => total + card.quantity,
+        0
+    );
+
+    if (totalCards !== MAX_DECK_SIZE) {
+        alert(`Your deck must contain exactly ${MAX_DECK_SIZE} cards before saving!`);
+        return;
+    }
+
     localStorage.setItem(
         "myGameDeck",
         JSON.stringify(playerDeck)
