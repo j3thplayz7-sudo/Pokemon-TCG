@@ -82,6 +82,22 @@
         </div>
 
 
+        <!-- CARD SORTING -->
+        <div class="collection-sorting">
+
+            <label for="sort-cards">Sort By:</label>
+
+            <select id="sort-cards" onchange="sortCards()">
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+                <option value="rarity-asc">Rarity (Common to Legendary)</option>
+                <option value="rarity-desc">Rarity (Legendary to Common)</option>
+            </select>
+
+        </div>
+
+
+
 
         <!-- Card collection -->
         <div id="collection-container" class="collection-container">
@@ -95,6 +111,40 @@
             You haven't collected any cards yet!
             Open some booster packs to get started.
         </p>
+
+
+        <!-- CARD DETAILS POPUP -->
+        <div id="card-details-modal" class="card-details-modal hidden">
+
+            <div class="card-details-content">
+
+                <!-- Close button -->
+                <button class="close-button" onclick="closeCardDetails()">
+                    &times;
+                </button>
+
+                <!-- Card information -->
+                <div class="card-details-info">
+
+                    <h2 id="details-name">Card Name</h2>
+
+                    <p id="details-rarity">Rarity</p>
+
+                    <p id="details-description">
+                        Card description goes here.
+                    </p>
+
+                    <p>
+                        <strong>Owned:</strong>
+                        <span id="details-quantity">0</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
 
         <!-- Back to menu -->
         <button class="back-button"

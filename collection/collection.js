@@ -8,6 +8,9 @@ let currentFilter = "all";
 // Text entered into the search bar
 let searchText = "";
 
+// Current sorting option
+let currentSort = "name-asc";
+
 
 // Load the player's saved collection
 function loadCollection() {
@@ -66,6 +69,38 @@ function displayCollection() {
         card.name.toLowerCase().includes(searchText)
     );
 
+
+    // Sort cards by the selected option
+    const rarityOrder = {
+        common: 1,
+        rare: 2,
+        epic: 3,
+        legendary: 4
+    };
+
+    filteredCards.sort((a, b) => {
+
+        if (currentSort === "name-asc") {
+            return a.name.localeCompare(b.name);
+        }
+
+        if (currentSort === "name-desc") {
+            return b.name.localeCompare(a.name);
+        }
+
+        if (currentSort === "rarity-asc") {
+            return rarityOrder[a.rarity.toLowerCase()] -
+                rarityOrder[b.rarity.toLowerCase()];
+        }
+
+        if (currentSort === "rarity-desc") {
+            return rarityOrder[b.rarity.toLowerCase()] -
+                rarityOrder[a.rarity.toLowerCase()];
+        }
+
+    });
+
+
     // Show a message if no cards match the filter
     if (filteredCards.length === 0) {
 
@@ -99,6 +134,12 @@ function displayCollection() {
             <p><strong>Owned: ${card.quantity}</strong></p>
         `;
 
+        // Open card details when clicked
+        cardElement.addEventListener("click", function() {
+            openCardDetails(card);
+        });
+
+        // Add card to the collection display
         container.appendChild(cardElement);
 
     });
@@ -135,6 +176,54 @@ function searchCards() {
     // Refresh the displayed cards
     displayCollection();
 }
+
+// Change the sorting option
+function sortCards() {
+
+    const sortSelect = document.getElementById("sort-cards");
+
+    currentSort = sortSelect.value;
+
+    // Refresh the collection
+    displayCollection();
+}
+
+
+// Open the Card Details popup
+function openCardDetails(card) {
+
+    // Get the popup elements
+    const modal = document.getElementById("card-details-modal");
+
+    const name = document.getElementById("details-name");
+    const rarity = document.getElementById("details-rarity");
+    const description = document.getElementById("details-description");
+    const quantity = document.getElementById("details-quantity");
+
+    // Display the selected card's information
+    name.textContent = card.name;
+
+    rarity.textContent = card.rarity;
+
+    description.textContent = card.description;
+
+    quantity.textContent = card.quantity;
+
+    // Show the popup
+    modal.classList.remove("hidden");
+}
+
+
+// Close the Card Details popup
+function closeCardDetails() {
+
+    const modal = document.getElementById("card-details-modal");
+
+    modal.classList.add("hidden");
+
+}
+
+
 
 
 // Load collection when the page opens

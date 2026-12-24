@@ -239,6 +239,148 @@ h1 {
     color: #94a3b8;
 }
 
+
+/* ============================= */
+/* CARD DETAILS POPUP */
+/* ============================= */
+
+.card-details-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+/* Popup window */
+.card-details-content {
+    position: relative;
+
+    background: linear-gradient(135deg, #1e293b, #312e81);
+
+    width: 90%;
+    max-width: 450px;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    color: white;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+
+    animation: popupAppear 0.25s ease;
+}
+
+/* Close button */
+.close-button {
+    position: absolute;
+
+    top: 12px;
+    right: 18px;
+
+    background: none;
+    border: none;
+
+    color: white;
+
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+/* Card name */
+#details-name {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+/* Card rarity */
+#details-rarity {
+    display: inline-block;
+
+    padding: 6px 15px;
+
+    border-radius: 20px;
+
+    background: #475569;
+
+    margin-bottom: 20px;
+}
+
+/* Card description */
+#details-description {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Quantity */
+#details-quantity {
+    color: #facc15;
+    font-weight: bold;
+}
+
+/* COLLECTION SORTING */
+.collection-sorting {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.collection-sorting label {
+    font-weight: bold;
+    color: white;
+}
+
+.collection-sorting select {
+    padding: 10px 14px;
+    border: 1px solid #6366f1;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+    outline: none;
+}
+
+.collection-sorting select:focus {
+    border-color: #a5b4fc;
+}
+
+
+/* Popup animation */
+@keyframes popupAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* Hide popup */
+.hidden {
+    display: none !important;
+}
+
+
 /* MOBILE LAYOUT */
 @media (max-width: 600px) {
 
