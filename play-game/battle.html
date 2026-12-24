@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Card Battle</title>
+
+    <link rel="stylesheet" href="battle.css">
+</head>
+
+<body>
+
+    <main class="battle-screen">
+
+        <!-- Battle heading -->
+        <header class="battle-header">
+            <h1>TCG Battle</h1>
+            <h2 id="opponent-name">Opponent</h2>
+            <p id="opponent-theme">Opponent Theme</p>
+        </header>
+
+        <!-- Opponent's information -->
+        <section class="battle-area">
+
+            <div class="player-area opponent-area">
+                <h2>Opponent</h2>
+                <p>Cards remaining: <span id="opponent-cards">0</span></p>
+                <div id="opponent-field" class="card-field">
+                    No cards played yet.
+                </div>
+            </div>
+
+            <!-- Battle messages -->
+            <div class="battle-message" id="battle-message">
+                The battle is about to begin!
+            </div>
+
+            <!-- Player's information -->
+            <div class="player-area">
+                <h2>You</h2>
+                <p>Cards remaining: <span id="player-cards">0</span></p>
+                <div id="player-field" class="card-field">
+                    No cards played yet.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Player's hand -->
+        <section class="hand-section">
+            <h2>Your Hand</h2>
+
+            <div id="player-hand" class="hand-container">
+                <!-- JavaScript will display cards here -->
+            </div>
+        </section>
+
+        <!-- Battle controls -->
+        <section class="battle-controls">
+            <button id="play-card-button" onclick="playSelectedCard()">
+                Play Selected Card
+            </button>
+
+            <button id="end-turn-button" onclick="endTurn()">
+                End Turn
+            </button>
+
+            <button onclick="goBackToNPCs()">
+                Leave Battle
+            </button>
+        </section>
+
+    </main>
+
+    <script src="battle.js"></script>
+
+</body>
+
+</html>

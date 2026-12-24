@@ -16,39 +16,53 @@ const packPrices = {
 
 
 
+
 // Sample cards for testing the booster pack system
 const sampleCards = [
     {
         name: "Flame Knight",
         rarity: "Common",
+        attack: 20,
+        hp: 60,
         description: "A brave warrior with fire abilities."
     },
     {
         name: "Aqua Guardian",
         rarity: "Rare",
+        attack: 35,
+        hp: 90,
         description: "A powerful defender of the ocean."
     },
     {
         name: "Thunder Beast",
         rarity: "Epic",
+        attack: 65,
+        hp: 80,
         description: "A creature that commands lightning."
     },
     {
         name: "Shadow Mage",
         rarity: "Rare",
+        attack: 45,
+        hp: 55,
         description: "A mysterious user of dark magic."
     },
     {
         name: "Golden Dragon",
         rarity: "Legendary",
+        attack: 100,
+        hp: 150,
         description: "An incredibly powerful mythical creature."
     },
     {
         name: "Forest Archer",
         rarity: "Common",
+        attack: 30,
+        hp: 40,
         description: "An expert archer who protects the forest."
     }
 ];
+
 
 // Drop rates for each booster pack
 const packRates = {
@@ -243,14 +257,19 @@ function openPack(packType) {
         cardElement.classList.add(card.rarity.toLowerCase());
 
         cardElement.innerHTML = `
-            <h3>${card.name}</h3>
+        <h3>${card.name}</h3>
 
-            <p class="rarity-label ${card.rarity.toLowerCase()}">
-                ${card.rarity}
-            </p>
+        <p class="rarity-label ${card.rarity.toLowerCase()}">
+            ${card.rarity}
+        </p>
 
-            <p>${card.description}</p>
-        `;
+        <p>${card.description}</p>
+
+        <div class="card-stats">
+            <span>⚔️ ATK: ${card.attack}</span>
+            <span>❤️ HP: ${card.hp}</span>
+        </div>
+    `;
 
         revealedCards.appendChild(cardElement);
     });

@@ -1,0 +1,163 @@
+
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    min-height: 100vh;
+}
+
+/* Main game screen */
+.game-screen {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+/* Page heading */
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+/* Player information */
+.player-info {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.player-info h2 {
+    display: inline-block;
+    background: #1e293b;
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: 1px solid #475569;
+    font-size: 20px;
+}
+
+/* NPC grid */
+.npc-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* Individual NPC card */
+.npc-card {
+    background: #1e293b;
+    border: 2px solid #475569;
+    border-radius: 15px;
+    padding: 22px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.npc-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
+
+.npc-card h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.npc-card p {
+    color: #cbd5e1;
+    margin: 9px 0;
+    font-size: 14px;
+}
+
+/* NPC status */
+.npc-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.available {
+    background: #166534;
+    color: #dcfce7;
+}
+
+.locked {
+    background: #475569;
+    color: #e2e8f0;
+}
+
+.defeated {
+    background: #854d0e;
+    color: #fef3c7;
+}
+
+/* Challenge button */
+.challenge-button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.challenge-button:hover {
+    background: #0369a1;
+}
+
+.challenge-button:disabled {
+    background: #475569;
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+/* Back button */
+.back-button {
+    display: block;
+    margin: 35px auto 0;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #64748b;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background: #475569;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    .page-header h1 {
+        font-size: 29px;
+    }
+
+    .game-screen {
+        width: 94%;
+    }
+}

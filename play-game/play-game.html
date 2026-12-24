@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Play Game - NPC Trainers</title>
+
+    <!-- Connect the CSS file -->
+    <link rel="stylesheet" href="play-game.css">
+</head>
+
+<body>
+
+    <main class="game-screen">
+
+        <!-- Page heading -->
+        <header class="page-header">
+            <h1>Trainer Challenges</h1>
+            <p>Defeat trainers, earn Coins, and unlock tougher opponents!</p>
+        </header>
+
+        <!-- Player's coins -->
+        <section class="player-info">
+            <h2>Your Coins: <span id="player-coins">0</span> 🪙</h2>
+        </section>
+
+        <!-- NPC trainer cards will appear here -->
+        <section class="npc-container" id="npc-container">
+            <!-- JavaScript will generate the NPC cards -->
+        </section>
+
+        <!-- Back to menu -->
+        <button class="back-button" onclick="goBack()">
+            Back to Menu
+        </button>
+
+    </main>
+
+    <!-- Connect the JavaScript file -->
+    <script src="play-game.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    min-height: 100vh;
+}
+
+/* Main battle screen */
+.battle-screen {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+/* Battle heading */
+.battle-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.battle-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.battle-header h2 {
+    font-size: 25px;
+    color: #38bdf8;
+}
+
+.battle-header p {
+    color: #cbd5e1;
+    margin-top: 6px;
+}
+
+/* Battle area */
+.battle-area {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Player and opponent areas */
+.player-area {
+    background: #1e293b;
+    border: 2px solid #475569;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 170px;
+}
+
+.player-area h2 {
+    margin-bottom: 8px;
+}
+
+.player-area p {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+/* Opponent area */
+.opponent-area {
+    border-color: #b45353;
+}
+
+/* Card fields */
+.card-field {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: #94a3b8;
+}
+
+/* Battle messages */
+.battle-message {
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    color: #bae6fd;
+}
+
+/* Hand section */
+.hand-section {
+    margin-top: 30px;
+}
+
+.hand-section h2 {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+/* Cards in player's hand */
+.hand-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+/* Individual card */
+.battle-card {
+    background: #334155;
+    border: 2px solid #64748b;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.battle-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
+
+.battle-card.selected {
+    border: 3px solid #facc15;
+    background: #475569;
+}
+
+.battle-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.battle-card p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 6px 0;
+}
+
+/* Cards played onto the field */
+.field-card {
+    background: #334155;
+    border: 2px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px;
+    min-width: 120px;
+    text-align: center;
+    color: white;
+}
+
+.field-card h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+/* Battle buttons */
+.battle-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.battle-controls button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.battle-controls button:hover {
+    background: #0369a1;
+}
+
+.battle-controls button:disabled {
+    background: #475569;
+    cursor: not-allowed;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    .battle-screen {
+        width: 94%;
+    }
+
+    .battle-header h1 {
+        font-size: 29px;
+    }
+
+    .hand-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
