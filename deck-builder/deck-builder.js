@@ -1,0 +1,171 @@
+
+// Load the player's collection
+let playerCollection = JSON.parse(
+    localStorage.getItem("myGameCollection") || "[]"
+);
+
+// Load the saved deck, or start with an empty deck
+let playerDeck = JSON.parse(
+    localStorage.getItem("myGameDeck") || "[]"
+);
+
+
+// Display all cards in the collection
+function displayCollection() {
+    const container = document.getElementById("collection-container");
+    const emptyMessage = document.getElementById("empty-collection-message");
+
+    container.innerHTML = "";
+
+    if (playerCollection.length === 0) {
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    playerCollection.forEach(card => {
+        const cardElement = document.createElement("div");
+
+        cardElement.className = `deck-card ${card.rarity}`;
+
+        cardElement.innerHTML = `
+            <h3>${card.name}</h3>
+            <p>${card.rarity}</p>
+            <p>${card.description}</p>
+            <p class="card-quantity">
+                Owned: ${card.quantity}
+            </p>
+            <button onclick="addToDeck('${card.name}')">
+                Add to Deck
+            </button>
+        `;
+
+        container.appendChild(cardElement);
+    });
+}
+
+
+// Display cards currently in the deck
+function displayDeck() {
+    const container = document.getElementById("deck-container");
+    const emptyMessage = document.getElementById("empty-deck-message");
+
+    container.innerHTML = "";
+
+    if (playerDeck.length === 0) {
+        emptyMessage.style.display = "block";
+    } else {
+        emptyMessage.style.display = "none";
+    }
+
+    playerDeck.forEach(card => {
+        const cardElement = document.createElement("div");
+
+        cardElement.className = `deck-card ${card.rarity}`;
+
+        cardElement.innerHTML = `
+            <h3>${card.name}</h3>
+            <p>${card.rarity}</p>
+            <p>${card.description}</p>
+            <p class="card-quantity">
+                In Deck: ${card.quantity}
+            </p>
+            <button onclick="removeFromDeck('${card.name}')">
+                Remove
+            </button>
+        `;
+
+        container.appendChild(cardElement);
+    });
+
+    updateDeckCount();
+}
+
+
+// Add a card to the deck
+function addToDeck(cardName) {
+    const ownedCard = playerCollection.find(
+        card => card.name === cardName
+    );
+
+    if (!ownedCard) return;
+
+    const deckCard = playerDeck.find(
+        card => card.name === cardName
+    );
+
+    // Calculate how many copies are already in the deck
+    const currentQuantity = deckCard ? deckCard.quantity : 0;
+
+    // Check that the player owns enough copies
+    if (currentQuantity >= ownedCard.quantity) {
+        alert("You don't own any more copies of this card!");
+        return;
+    }
+
+    if (deckCard) {
+        deckCard.quantity++;
+    } else {
+        playerDeck.push({
+            ...ownedCard,
+            quantity: 1
+        });
+    }
+
+    displayDeck();
+}
+
+
+// Remove a card from the deck
+function removeFromDeck(cardName) {
+    const deckCard = playerDeck.find(
+        card => card.name === cardName
+    );
+
+    if (!deckCard) return;
+
+    deckCard.quantity--;
+
+    // Remove the card completely if its quantity reaches zero
+    if (deckCard.quantity <= 0) {
+        playerDeck = playerDeck.filter(
+            card => card.name !== cardName
+        );
+    }
+
+    displayDeck();
+}
+
+
+// Update the number of cards in the deck
+function updateDeckCount() {
+    const totalCards = playerDeck.reduce(
+        (total, card) => total + card.quantity,
+        0
+    );
+
+    document.getElementById("deck-count").textContent = totalCards;
+}
+
+
+// Save the deck
+function saveDeck() {
+    localStorage.setItem(
+        "myGameDeck",
+        JSON.stringify(playerDeck)
+    );
+
+    alert("Your deck has been saved!");
+}
+
+
+// Return to the main menu
+function goBack() {
+    window.location.href = "../index.html";
+}
+
+
+// Display everything when the page loads
+displayCollection();
+displayDeck();

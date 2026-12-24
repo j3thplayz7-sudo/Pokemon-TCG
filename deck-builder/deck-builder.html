@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deck Builder</title>
+
+    <!-- Connect the CSS file -->
+    <link rel="stylesheet" href="deck-builder.css">
+</head>
+
+<body>
+
+    <main class="deck-builder-screen">
+
+        <!-- Page heading -->
+        <header class="page-header">
+            <h1>Deck Builder</h1>
+            <p>Build your deck using cards from your collection.</p>
+        </header>
+
+        <!-- Deck information -->
+        <section class="deck-info">
+            <h2>My Deck</h2>
+
+            <p>
+                Cards in Deck:
+                <span id="deck-count">0</span>
+            </p>
+
+            <button id="save-deck-button" onclick="saveDeck()">
+                Save Deck
+            </button>
+        </section>
+
+        <!-- Selected cards -->
+        <section class="deck-section">
+            <h2>Your Deck</h2>
+
+            <div id="deck-container" class="card-container">
+                <!-- Selected cards will appear here -->
+            </div>
+
+            <p id="empty-deck-message">
+                Your deck is empty. Add some cards!
+            </p>
+        </section>
+
+        <!-- Available cards -->
+        <section class="collection-section">
+            <h2>Your Collection</h2>
+
+            <div id="collection-container" class="card-container">
+                <!-- Owned cards will appear here -->
+            </div>
+
+            <p id="empty-collection-message">
+                You don't have any cards yet. Open some booster packs!
+            </p>
+        </section>
+
+        <!-- Back button -->
+        <button class="back-button" onclick="goBack()">
+            Back to Menu
+        </button>
+
+    </main>
+
+    <!-- Connect the JavaScript file -->
+    <script src="deck-builder.js"></script>
+
+</body>
+</html>
