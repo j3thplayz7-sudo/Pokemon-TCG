@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Trivia</title>
+    <link rel="stylesheet" href="mini-games.css">
+</head>
+<body>
+
+    <header>
+        <h1>🧠 Card Trivia</h1>
+        <p>Test your knowledge of the TCG!</p>
+    </header>
+
+    <main>
+        <div class="trivia-info">
+            <p>Question: <span id="trivia-question-number">1</span>/10</p>
+            <p>Score: <span id="trivia-score">0</span></p>
+        </div>
+
+        <div class="trivia-container">
+            <h2 id="trivia-question">Loading question...</h2>
+
+            <div id="trivia-options" class="trivia-options"></div>
+        </div>
+
+        <h2 id="trivia-message"></h2>
+
+        <button id="trivia-next-button" onclick="nextTriviaQuestion()" hidden>
+            Next Question
+        </button>
+
+        <button onclick="startTrivia()">Restart</button>
+
+        <button class="back-button"
+            onclick="window.location.href='mini-games.html'">
+            ← Back to Mini-Games
+        </button>
+    </main>
+
+    <script src="card-trivia.js"></script>
+</body>
+</html>

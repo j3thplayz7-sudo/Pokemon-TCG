@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Card</title>
+    <link rel="stylesheet" href="mini-games.css">
+</head>
+<body>
+
+    <header>
+        <h1>🔍 Guess the Card</h1>
+        <p>Use the clues to identify the mystery card!</p>
+    </header>
+
+    <main>
+        <div class="guess-info">
+            <p>Question: <span id="question-number">1</span>/5</p>
+            <p>Score: <span id="guess-score">0</span></p>
+        </div>
+
+        <div class="guess-container">
+            <h2>❓ Mystery Card</h2>
+            <p id="card-clue">Loading clue...</p>
+
+            <div id="answer-options" class="answer-options"></div>
+        </div>
+
+        <h2 id="guess-message"></h2>
+
+        <button id="next-question-button" onclick="nextQuestion()" hidden>
+            Next Question
+        </button>
+
+        <button onclick="startGuessGame()">Restart</button>
+
+        <button class="back-button"
+            onclick="window.location.href='mini-games.html'">
+            ← Back to Mini-Games
+        </button>
+    </main>
+
+    <script src="guess-card.js"></script>
+</body>
+</html>

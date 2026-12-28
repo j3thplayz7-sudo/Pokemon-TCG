@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction Challenge</title>
+    <link rel="stylesheet" href="mini-games.css">
+</head>
+<body>
+
+    <header>
+        <h1>⚡ Reaction Challenge</h1>
+        <p>Test how quickly you can react!</p>
+    </header>
+
+    <main>
+        <div class="reaction-info">
+            <p>Round: <span id="reaction-round">0</span>/5</p>
+            <p>Best Time: <span id="best-time">--</span></p>
+        </div>
+
+        <div id="reaction-box" class="reaction-box">
+            <h2 id="reaction-message">Press Start to begin!</h2>
+            <button id="reaction-button" onclick="handleReactionClick()">
+                Start Game
+            </button>
+        </div>
+
+        <h2 id="reaction-result"></h2>
+
+        <button class="back-button"
+            onclick="window.location.href='mini-games.html'">
+            ← Back to Mini-Games
+        </button>
+    </main>
+
+    <script src="reaction-challenge.js"></script>
+</body>
+</html>

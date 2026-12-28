@@ -80,6 +80,272 @@ button:hover {
     background: #444444;
 }
 
+
+/* =================================
+   MEMORY MATCH GAME
+================================= */
+
+.memory-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 25px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    gap: 15px;
+    justify-content: center;
+    max-width: 500px;
+    margin: 0 auto 25px;
+}
+
+.memory-card {
+    width: 100px;
+    height: 120px;
+    background: #333333;
+    border: 2px solid #6c63ff;
+    border-radius: 12px;
+    font-size: 35px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+    background: #444444;
+}
+
+.memory-card.matched {
+    background: #245c36;
+    border-color: #4caf50;
+    cursor: default;
+}
+
+#game-message {
+    color: #4caf50;
+    margin: 20px;
+}
+
+
+
+/* =================================
+   GUESS THE CARD GAME
+================================= */
+
+.guess-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 25px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.guess-container {
+    background: #222222;
+    border: 2px solid #6c63ff;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.guess-container h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+#card-clue {
+    font-size: 19px;
+    color: #dddddd;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.answer-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.answer-options button {
+    min-height: 55px;
+}
+
+.answer-options button.correct {
+    background: #268344;
+}
+
+.answer-options button.wrong {
+    background: #a83232;
+}
+
+#guess-message {
+    margin: 20px;
+}
+
+
+/* =================================
+   CARD TRIVIA GAME
+================================= */
+
+.trivia-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 25px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.trivia-container {
+    background: #222222;
+    border: 2px solid #6c63ff;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 550px;
+    margin: auto;
+}
+
+.trivia-container h2 {
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.trivia-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.trivia-options button {
+    min-height: 60px;
+}
+
+.trivia-options button.correct {
+    background: #268344;
+}
+
+.trivia-options button.wrong {
+    background: #a83232;
+}
+
+#trivia-message {
+    margin: 20px;
+}
+
+
+/* =================================
+   REACTION CHALLENGE GAME
+================================= */
+
+.reaction-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 25px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.reaction-box {
+    background: #a83232;
+    border: 3px solid #ff5555;
+    border-radius: 15px;
+    padding: 50px 20px;
+    max-width: 550px;
+    min-height: 180px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    transition: background 0.2s;
+}
+
+.reaction-box h2 {
+    font-size: 25px;
+}
+
+.reaction-box.waiting {
+    background: #a83232;
+    border-color: #ff5555;
+}
+
+.reaction-box.ready {
+    background: #268344;
+    border-color: #4caf50;
+}
+
+.reaction-box.too-early {
+    background: #a83232;
+    border-color: #ff5555;
+}
+
+#reaction-button {
+    min-width: 160px;
+}
+
+#reaction-result {
+    margin: 25px;
+}
+
+@media (max-width: 500px) {
+    .reaction-box {
+        padding: 30px 15px;
+    }
+
+    .reaction-box h2 {
+        font-size: 20px;
+    }
+}
+
+
+
+@media (max-width: 500px) {
+    .trivia-options {
+        grid-template-columns: 1fr;
+    }
+
+    .trivia-container {
+        padding: 20px;
+    }
+}
+
+
+@media (max-width: 500px) {
+    .answer-options {
+        grid-template-columns: 1fr;
+    }
+
+    .guess-container {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .memory-board {
+        grid-template-columns: repeat(3, 85px);
+        gap: 10px;
+    }
+
+    .memory-card {
+        width: 85px;
+        height: 105px;
+    }
+}
+
+
+
 /* SMALL SCREENS */
 @media (max-width: 600px) {
     .games-container {
