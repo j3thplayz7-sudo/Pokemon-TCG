@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini-Games</title>
+
+    <link rel="stylesheet" href="mini-games.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎮 Mini-Games</h1>
+        <p>Play games and earn Coins!</p>
+    </header>
+
+    <main>
+
+        <div class="games-container">
+
+            <!-- Memory Match -->
+            <div class="game-card">
+                <div class="game-icon">🃏</div>
+                <h2>Memory Match</h2>
+                <p>Find matching pairs of cards.</p>
+                <button onclick="openGame('memory')">
+                    Play
+                </button>
+            </div>
+
+            <!-- Guess the Card -->
+            <div class="game-card">
+                <div class="game-icon">🔍</div>
+                <h2>Guess the Card</h2>
+                <p>Use clues to identify mystery cards.</p>
+                <button onclick="openGame('guess')">
+                    Play
+                </button>
+            </div>
+
+            <!-- Card Trivia -->
+            <div class="game-card">
+                <div class="game-icon">🧠</div>
+                <h2>Card Trivia</h2>
+                <p>Test your knowledge of the game.</p>
+                <button onclick="openGame('trivia')">
+                    Play
+                </button>
+            </div>
+
+            <!-- Reaction Challenge -->
+            <div class="game-card">
+                <div class="game-icon">⚡</div>
+                <h2>Reaction Challenge</h2>
+                <p>Test how quickly you can react.</p>
+                <button onclick="openGame('reaction')">
+                    Play
+                </button>
+            </div>
+
+        </div>
+
+        <button class="back-button" onclick="goBack()">
+            ← Back to Menu
+        </button>
+
+    </main>
+
+    <script src="mini-games.js"></script>
+
+</body>
+</html>

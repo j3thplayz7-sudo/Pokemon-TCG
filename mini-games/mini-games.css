@@ -1,0 +1,92 @@
+
+/* GENERAL PAGE */
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: white;
+    text-align: center;
+}
+
+/* HEADER */
+header {
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 36px;
+}
+
+header p {
+    color: #bbbbbb;
+}
+
+/* GAME CARDS */
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.game-card {
+    background: #222222;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #333333;
+    transition: 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: #6c63ff;
+}
+
+.game-icon {
+    font-size: 50px;
+}
+
+.game-card h2 {
+    margin-bottom: 10px;
+}
+
+.game-card p {
+    color: #bbbbbb;
+    min-height: 40px;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #6c63ff;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #5148db;
+    transform: scale(1.05);
+}
+
+.back-button {
+    margin-top: 35px;
+    background: #444444;
+}
+
+/* SMALL SCREENS */
+@media (max-width: 600px) {
+    .games-container {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 15px;
+    }
+}
