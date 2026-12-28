@@ -240,6 +240,7 @@ function saveGame() {
 }
 
 
+
 /* =================================
    LOAD GAME DATA
 ================================= */
@@ -251,6 +252,10 @@ function loadGame() {
         try {
             const gameData = JSON.parse(savedData);
 
+            // Calculate XP required using the SAVED level.
+            const savedXPRequired =
+                100 + ((gameData.level - 1) * 50);
+
             if (
                 typeof gameData.name === "string" &&
                 gameData.name.trim() !== "" &&
@@ -258,18 +263,19 @@ function loadGame() {
                 gameData.level >= 1 &&
                 Number.isInteger(gameData.xp) &&
                 gameData.xp >= 0 &&
-                gameData.xp < getXPRequired()
+                gameData.xp < savedXPRequired
             ) {
                 playerName = gameData.name;
                 playerLevel = gameData.level;
                 playerXP = gameData.xp;
 
-                // Load saved settings
+                // Load saved settings.
                 if (gameData.settings) {
                     soundEnabled = gameData.settings.soundEnabled ?? true;
                     animationsEnabled = gameData.settings.animationsEnabled ?? true;
                 }
             }
+
         } catch (error) {
             console.error("Could not load saved game data:", error);
         }
