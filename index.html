@@ -64,11 +64,7 @@
                     <div class="xp-fill" id="xp-fill"></div>
                 </div>
 
-                <!-- TEMPORARY XP TEST BUTTON -->
-                <button class="menu-button primary"
-                    onclick="addXP(25)">
-                    Test: Earn 25 XP
-                </button>
+                
 
             </div>
 
@@ -295,6 +291,21 @@
             ← Back to Menu
         </button>
 
+    </div>
+
+    <!-- LEVEL UP POPUP -->
+    <div id="level-up-popup" class="level-up-popup">
+        <div class="level-up-content">
+            <h1>🎉 LEVEL UP! 🎉</h1>
+
+            <h2 id="level-up-number">Level 2</h2>
+
+            <p id="level-up-reward">You earned 100 Coins!</p>
+
+            <button onclick="closeLevelUpPopup()">
+                Awesome!
+            </button>
+        </div>
     </div>
 
 

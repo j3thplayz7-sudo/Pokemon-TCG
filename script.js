@@ -8,7 +8,10 @@ let playerName = "Player";
 let playerLevel = 1;
 let playerXP = 0;
 
-const XP_REQUIRED = 100;
+// Calculate XP needed based on the player's current level.
+function getXPRequired() {
+    return 100 + ((playerLevel - 1) * 50);
+}
 
 // Name used to store our data in the browser
 const SAVE_KEY = "myGameSave";
@@ -69,63 +72,108 @@ function saveProfile() {
 }
 
 
+
 /* =================================
    UPDATE PROFILE DISPLAY
 ================================= */
 
 function updateProfileDisplay() {
 
-    // Update navbar username
-    document.getElementById("player-name").textContent = playerName;
+    // Update navbar username if it exists.
+    const playerNameElement = document.getElementById("player-name");
 
-    // Update profile icon
-    document.getElementById("profile-icon").textContent =
-        playerName.charAt(0).toUpperCase();
+    if (playerNameElement) {
+        playerNameElement.textContent = playerName;
+    }
 
-    // Update main menu welcome message
-    document.getElementById("welcome-name").textContent = playerName;
+    // Update profile icon if it exists.
+    const profileIcon = document.getElementById("profile-icon");
+
+    if (profileIcon) {
+        profileIcon.textContent = playerName.charAt(0).toUpperCase();
+    }
+
+    // Update welcome message if it exists.
+    const welcomeName = document.getElementById("welcome-name");
+
+    if (welcomeName) {
+        welcomeName.textContent = playerName;
+    }
 }
+
+
+
 
 
 /* =================================
    XP AND LEVEL SYSTEM
 ================================= */
 
-/* UPDATE PLAYER PROGRESSION DISPLAY */
 function updateProgression() {
 
-    const xpPercentage = (playerXP / XP_REQUIRED) * 100;
+    // Get the XP required for the current level.
+    const xpRequired = getXPRequired();
 
-    // Update profile screen
-    document.getElementById("current-level").textContent =
-        "Level " + playerLevel;
+    const xpPercentage = (playerXP / xpRequired) * 100;
 
-    document.getElementById("player-level").textContent =
-        "Level " + playerLevel;
+    // Update profile screen if elements exist.
+    const currentLevel = document.getElementById("current-level");
+    if (currentLevel) {
+        currentLevel.textContent = "Level " + playerLevel;
+    }
 
-    document.getElementById("xp-text").textContent =
-        playerXP + " / " + XP_REQUIRED + " XP";
+    const playerLevelDisplay = document.getElementById("player-level");
+    if (playerLevelDisplay) {
+        playerLevelDisplay.textContent = "Level " + playerLevel;
+    }
 
-    document.getElementById("xp-fill").style.width =
-        xpPercentage + "%";
+    const xpText = document.getElementById("xp-text");
+    if (xpText) {
+        xpText.textContent = playerXP + " / " + xpRequired + " XP";
+    }
 
+    const xpFill = document.getElementById("xp-fill");
+    if (xpFill) {
+        xpFill.style.width = xpPercentage + "%";
+    }
 
-    // Update main menu statistics
-    document.getElementById("menu-level").textContent =
-        "Level " + playerLevel;
+    // Update main menu statistics if elements exist.
+    const menuLevel = document.getElementById("menu-level");
+    if (menuLevel) {
+        menuLevel.textContent = "Level " + playerLevel;
+    }
 
-    document.getElementById("menu-xp").textContent =
-        playerXP + " XP";
+    const menuXP = document.getElementById("menu-xp");
+    if (menuXP) {
+        menuXP.textContent = playerXP + " / " + xpRequired + " XP";
+    }
 }
 
+
+
+
+
 function addXP(amount) {
+
     playerXP += amount;
 
-    while (playerXP >= XP_REQUIRED) {
-        playerXP -= XP_REQUIRED;
+    while (playerXP >= getXPRequired()) {
+
+        // Remove XP used for the level-up.
+        playerXP -= getXPRequired();
+
+        // Increase the player's level.
         playerLevel++;
 
-        alert("Congratulations! You reached Level " + playerLevel + "!");
+        // Calculate the Coin reward.
+        const coinReward = playerLevel * 50;
+
+        let coins = Number(localStorage.getItem("myGameCoins")) || 0;
+        coins += coinReward;
+        localStorage.setItem("myGameCoins", coins);
+
+        // Show the level-up popup.
+        showLevelUpPopup(playerLevel, coinReward);
     }
 
     updateProgression();
@@ -133,11 +181,25 @@ function addXP(amount) {
 }
 
 
-// Updates the checkboxes to match the saved preferences
+
+
+
+// Updates the checkboxes to match the saved preferences.
 function updateSettingsDisplay() {
-    document.getElementById("sound-toggle").checked = soundEnabled;
-    document.getElementById("animation-toggle").checked = animationsEnabled;
+
+    const soundToggle = document.getElementById("sound-toggle");
+
+    if (soundToggle) {
+        soundToggle.checked = soundEnabled;
+    }
+
+    const animationToggle = document.getElementById("animation-toggle");
+
+    if (animationToggle) {
+        animationToggle.checked = animationsEnabled;
+    }
 }
+
 
 // Saves the player's settings
 function saveSettings() {
@@ -196,7 +258,7 @@ function loadGame() {
                 gameData.level >= 1 &&
                 Number.isInteger(gameData.xp) &&
                 gameData.xp >= 0 &&
-                gameData.xp < XP_REQUIRED
+                gameData.xp < getXPRequired()
             ) {
                 playerName = gameData.name;
                 playerLevel = gameData.level;
@@ -217,6 +279,40 @@ function loadGame() {
     updateProgression();
     updateSettingsDisplay();
 }
+
+
+
+/* =================================
+   LEVEL UP POPUP
+================================= */
+
+// Show the level-up popup.
+function showLevelUpPopup(level, coins) {
+
+    const popup = document.getElementById("level-up-popup");
+
+    // Only show the popup if it exists on this page.
+    if (!popup) {
+        alert("Congratulations! You reached Level " + level +
+            " and earned " + coins + " Coins!");
+        return;
+    }
+
+    document.getElementById("level-up-number").textContent =
+        "Level " + level;
+
+    document.getElementById("level-up-reward").textContent =
+        "You earned " + coins + " Coins!";
+
+    popup.style.display = "flex";
+}
+
+// Close the level-up popup.
+function closeLevelUpPopup() {
+    document.getElementById("level-up-popup").style.display = "none";
+}
+
+
 
 
 /* =================================

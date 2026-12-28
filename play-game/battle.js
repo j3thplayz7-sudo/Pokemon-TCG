@@ -424,6 +424,7 @@ function endTurn() {
 }
 
 
+
 /* =================================
    FINISH BATTLE
 ================================= */
@@ -452,7 +453,7 @@ function finishBattle() {
             localStorage.getItem("myGameDefeatedNPCs") || "[]"
         );
 
-        // Only award Coins for the first victory.
+        // Award Coins only for the first victory.
         if (!defeatedNPCs.includes(npcId)) {
 
             defeatedNPCs.push(npcId);
@@ -462,7 +463,6 @@ function finishBattle() {
                 JSON.stringify(defeatedNPCs)
             );
 
-            // Add the reward to the player's Coins.
             let coins = Number(
                 localStorage.getItem("myGameCoins") || 0
             );
@@ -479,13 +479,21 @@ function finishBattle() {
 
             document.getElementById("battle-message").textContent =
                 "VICTORY! You defeated " + opponent.name +
-                " again. No additional Coins this time.";
+                " again!";
         }
+
+        // Award 50 XP for every victory.
+        addXP(50);
+
+        // Add XP information to the victory message.
+        document.getElementById("battle-message").textContent +=
+            " You earned 50 XP!";
     }
 
     document.getElementById("player-hand").innerHTML =
         "<p>Battle finished.</p>";
 }
+
 
 
 /* =================================

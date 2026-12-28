@@ -188,6 +188,80 @@ body {
     cursor: not-allowed;
 }
 
+
+/* =================================
+   LEVEL UP POPUP
+================================= */
+
+.level-up-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.level-up-content {
+    background: linear-gradient(135deg, #25204f, #4936a8);
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    padding: 40px;
+    width: 85%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    animation: levelUpAppear 0.5s ease;
+}
+
+.level-up-content h1 {
+    color: #ffd700;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.level-up-content h2 {
+    color: white;
+    font-size: 42px;
+    margin: 20px 0;
+}
+
+.level-up-content p {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.level-up-content button {
+    background: #ffd700;
+    color: #222222;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.level-up-content button:hover {
+    background: #ffea70;
+    transform: scale(1.05);
+}
+
+@keyframes levelUpAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
 /* Responsive layout */
 @media (max-width: 600px) {
     .battle-screen {
