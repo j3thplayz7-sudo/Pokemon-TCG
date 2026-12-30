@@ -8,30 +8,35 @@ const npcs = [
         name: "Football Fan",
         theme: "Footballers",
         reward: 100,
+        difficulty: 1,
         cards: ["Striker", "Goalkeeper", "Midfielder", "Captain", "Winger"]
     },
     {
         name: "Roblox Kid",
         theme: "Roblox Developers and Admins",
         reward: 200,
+        difficulty: 2,
         cards: ["Game Developer", "Builder", "Admin", "Scripter", "Creator"]
     },
     {
         name: "Reddit User",
         theme: "Memes",
         reward: 350,
+        difficulty: 3,
         cards: ["Meme Lord", "Keyboard Warrior", "Reddit Mod", "Troll", "Upvote King"]
     },
     {
         name: "Discord Moderator",
         theme: "Anime",
         reward: 500,
+        difficulty: 4,
         cards: ["Anime Hero", "Shadow Warrior", "Demon Slayer", "Anime Master", "Final Form"]
     },
     {
         name: "Ultimate Bum",
         theme: "All Themes",
         reward: 1000,
+        difficulty: 5,
         cards: ["Legendary Footballer", "Roblox Admin", "Meme King", "Anime Legend", "Ultimate Champion"]
     }
 ];
@@ -41,50 +46,56 @@ const npcs = [
    BATTLE SETTINGS
 ================================= */
 
-// Read the NPC ID from the page URL.
-// If no ID is provided, use Football Fan.
 const urlParams = new URLSearchParams(window.location.search);
 const npcId = Number(urlParams.get("npc") || 0);
-
 const opponent = npcs[npcId];
 
-// Selected cards and active battlefield cards
-let selectedCardIndex = null;
+const MAX_HAND_SIZE = 7;
+const STARTING_HAND_SIZE = 7;
+const FIELD_LIMIT = 2;
+const BENCH_LIMIT = 3;
 
-let playerActiveCard = null;
-let opponentActiveCard = null;
-
-// Battle status
 let battleFinished = false;
+let battleStarted = false;
+let playerTurn = true;
+let actionTaken = false;
+
+let selectedCardIndex = null;
+let selectedBenchIndex = null;
+let selectedAttackerIndex = null;
+let selectedTargetIndex = null;
 
 
 /* =================================
-   CARD STRENGTH
+   PLAYER ZONES
 ================================= */
 
-function getCardStrength(card) {
+let playerDeck = [];
+let playerHand = [];
 
-    const rarity = (card.rarity || "common").toLowerCase();
-
-    const strengths = {
-        common: 2,
-        rare: 3,
-        epic: 4,
-        legendary: 5
-    };
-
-    return strengths[rarity] || 2;
-}
+let playerField = [null, null];
+let playerBench = [];
+let playerDiscard = [];
 
 
 /* =================================
-   SHUFFLE CARDS
+   NPC ZONES
+================================= */
+
+let opponentDeck = [];
+let opponentHand = [];
+
+let opponentField = [null, null];
+let opponentBench = [];
+let opponentDiscard = [];
+
+
+/* =================================
+   HELPER FUNCTIONS
 ================================= */
 
 function shuffleCards(cards) {
-
     for (let i = cards.length - 1; i > 0; i--) {
-
         const randomIndex = Math.floor(Math.random() * (i + 1));
 
         [cards[i], cards[randomIndex]] =
@@ -95,44 +106,83 @@ function shuffleCards(cards) {
 }
 
 
-/* =================================
-   PLAYER DECK
-================================= */
+function createBattleCard(card) {
+    const maxHp = Number(card.hp) || 1;
 
-// Load the player's saved Active Deck.
-const savedDeck = JSON.parse(
-    localStorage.getItem("myGameActiveDeck") || "[]"
-);
+    return {
+        ...card,
+        attack: Number(card.attack) || 0,
+        maxHp: maxHp,
+        currentHp: maxHp,
+        quantity: 1
+    };
+}
 
-// Expand card quantities into individual cards.
-let playerDeck = [];
 
-savedDeck.forEach(card => {
+function getRandomItem(array) {
+    return array[Math.floor(Math.random() * array.length)];
+}
 
-    for (let i = 0; i < Number(card.quantity || 1); i++) {
 
-        playerDeck.push({
-            ...card,
-            quantity: 1
-        });
+function getEmptyFieldSlot(field) {
+    return field.findIndex(card => card === null);
+}
+
+
+function getLivingCards(field, bench) {
+    return field.some(card => card !== null) || bench.length > 0;
+}
+
+
+function getCardName(card) {
+    return card ? card.name : "Empty";
+}
+
+
+function getElement(id) {
+    return document.getElementById(id);
+}
+
+
+function setText(id, text) {
+    const element = getElement(id);
+
+    if (element) {
+        element.textContent = text;
     }
-});
-
-shuffleCards(playerDeck);
+}
 
 
 /* =================================
-   NPC DECK
+   LOAD PLAYER DECK
 ================================= */
 
-// Generate 20 placeholder cards for the NPC.
-let opponentDeck = [];
+function loadPlayerDeck() {
+    const savedDeck = JSON.parse(
+        localStorage.getItem("myGameActiveDeck") || "[]"
+    );
 
-for (let i = 0; i < 20; i++) {
+    playerDeck = [];
 
-    const rarity = ["common", "rare", "epic", "legendary"][i % 4];
+    savedDeck.forEach(card => {
+        const quantity = Number(card.quantity) || 1;
 
-    // Give cards different stats depending on rarity.
+        for (let i = 0; i < quantity; i++) {
+            playerDeck.push(createBattleCard(card));
+        }
+    });
+
+    shuffleCards(playerDeck);
+}
+
+
+/* =================================
+   GENERATE NPC DECK
+================================= */
+
+function createOpponentDeck() {
+    opponentDeck = [];
+
     const stats = {
         common: { attack: 20, hp: 60 },
         rare: { attack: 35, hp: 80 },
@@ -140,322 +190,988 @@ for (let i = 0; i < 20; i++) {
         legendary: { attack: 70, hp: 130 }
     };
 
-    opponentDeck.push({
-        name: opponent.cards[i % opponent.cards.length],
-        rarity: rarity,
-        attack: stats[rarity].attack,
-        hp: stats[rarity].hp
-    });
-}
+    const rarities = ["common", "rare", "epic", "legendary"];
 
-shuffleCards(opponentDeck);
+    for (let i = 0; i < 20; i++) {
+        const rarity = rarities[i % rarities.length];
 
-
-/* =================================
-   HANDS
-================================= */
-
-let playerHand = [];
-let opponentHand = [];
-
-// Draw cards until the hand contains five cards.
-function drawCards() {
-
-    while (playerHand.length < 5 && playerDeck.length > 0) {
-        playerHand.push(playerDeck.pop());
+        opponentDeck.push(createBattleCard({
+            name: opponent.cards[i % opponent.cards.length],
+            rarity: rarity,
+            attack: stats[rarity].attack,
+            hp: stats[rarity].hp
+        }));
     }
 
-    while (opponentHand.length < 5 && opponentDeck.length > 0) {
-        opponentHand.push(opponentDeck.pop());
-    }
+    shuffleCards(opponentDeck);
 }
 
 
 /* =================================
-   DISPLAY BATTLE INFORMATION
+   DRAWING CARDS
 ================================= */
 
-function updateBattleDisplay() {
+function drawCards(side, amount = 2) {
+    const deck = side === "player" ? playerDeck : opponentDeck;
+    const hand = side === "player" ? playerHand : opponentHand;
 
-    document.getElementById("player-cards").textContent =
-        playerDeck.length + playerHand.length;
+    let drawn = 0;
 
-    document.getElementById("opponent-cards").textContent =
-        opponentDeck.length + opponentHand.length;
+    while (
+        drawn < amount &&
+        hand.length < MAX_HAND_SIZE &&
+        deck.length > 0
+    ) {
+        hand.push(deck.pop());
+        drawn++;
+    }
+
+    return drawn;
 }
 
 
-// Display the player's hand.
-function displayPlayerHand() {
+/* =================================
+   INITIAL SETUP
+================================= */
 
-    const container = document.getElementById("player-hand");
-
-    container.innerHTML = "";
-
-    playerHand.forEach((card, index) => {
-
-        const cardElement = document.createElement("div");
-
-        cardElement.className = "battle-card";
-
-        if (selectedCardIndex === index) {
-            cardElement.classList.add("selected");
-        }
-
-    cardElement.innerHTML = `
-        <h3></h3>
-        <p>Rarity: <span></span></p>
-        <p>⚔️ ATK: ${card.attack}</p>
-        <p>❤️ HP: ${card.hp}</p>
-    `;
-
-        cardElement.querySelector("h3").textContent = card.name;
-        cardElement.querySelector("span").textContent = card.rarity;
-
-        cardElement.addEventListener("click", function () {
-            selectCard(index);
-        });
-
-        container.appendChild(cardElement);
-    });
-}
-
-
-// Display a card on the battlefield with its remaining HP.
-function displayFieldCard(containerId, card) {
-
-    const container = document.getElementById(containerId);
-
-    if (!container) {
-        console.error("Battlefield container not found:", containerId);
+function startBattle() {
+    if (!opponent) {
+        alert("Invalid opponent!");
+        goBackToNPCs();
         return;
     }
 
-    container.innerHTML = "";
+    loadPlayerDeck();
 
-    if (!card) {
+    if (playerDeck.length < STARTING_HAND_SIZE) {
+        setText(
+            "battle-message",
+            "Your Active Deck needs at least 7 cards to start a battle. Add more cards in Deck Builder!"
+        );
+
+        getElement("setup-controls").style.display = "none";
+        getElement("battle-controls").style.display = "none";
+
         return;
     }
 
-    const cardElement = document.createElement("div");
-    cardElement.className = "field-card";
+    createOpponentDeck();
 
-    const heading = document.createElement("h3");
-    heading.textContent = card.name;
+    playerHand = [];
+    opponentHand = [];
 
-    const attack = document.createElement("p");
-    attack.textContent = "⚔️ ATK: " + card.attack;
+    playerField = [null, null];
+    opponentField = [null, null];
 
-    const hp = document.createElement("p");
-    hp.textContent = "❤️ HP: " + card.hp;
+    playerBench = [];
+    opponentBench = [];
 
-    cardElement.appendChild(heading);
-    cardElement.appendChild(attack);
-    cardElement.appendChild(hp);
+    playerDiscard = [];
+    opponentDiscard = [];
 
-    container.appendChild(cardElement);
+    battleFinished = false;
+    battleStarted = false;
+    playerTurn = true;
+    actionTaken = false;
+
+    selectedCardIndex = null;
+    selectedBenchIndex = null;
+    selectedAttackerIndex = null;
+    selectedTargetIndex = null;
+
+    setText("opponent-name", opponent.name);
+    setText("opponent-theme", "Theme: " + opponent.theme);
+
+    drawCards("player", STARTING_HAND_SIZE);
+    drawCards("opponent", STARTING_HAND_SIZE);
+
+    // NPC automatically chooses its starting cards.
+    setupOpponent();
+
+    getElement("setup-controls").style.display = "flex";
+    getElement("battle-controls").style.display = "none";
+
+    setText(
+        "battle-message",
+        "Choose 2 cards for your Battlefield and 3 cards for your Bench."
+    );
+
+    updateAllDisplays();
+}
+
+
+function setupOpponent() {
+    // NPC chooses two cards for its Battlefield.
+    opponentField[0] = opponentHand.pop();
+    opponentField[1] = opponentHand.pop();
+
+    // NPC chooses three cards for its Bench.
+    for (let i = 0; i < BENCH_LIMIT; i++) {
+        opponentBench.push(opponentHand.pop());
+    }
 }
 
 
 /* =================================
-   SELECT A CARD
+   PLAYER SETUP
 ================================= */
 
 function selectCard(index) {
+    if (battleFinished || battleStarted) return;
 
-    // Don't allow selection if a card is already active.
-    if (battleFinished || playerActiveCard) {
-        return;
-    }
+    if (index < 0 || index >= playerHand.length) return;
 
     selectedCardIndex = index;
 
     displayPlayerHand();
+    updateButtons();
 }
 
 
-// Play the selected card.
-function playSelectedCard() {
-
-    if (battleFinished || playerActiveCard) {
-        return;
-    }
+function placeSelectedCard(zone) {
+    if (battleFinished || battleStarted) return;
 
     if (selectedCardIndex === null) {
-        alert("Select a card first!");
+        setText("battle-message", "Select a card from your hand first!");
         return;
     }
 
-    // Move the selected card from your hand to the battlefield.
-    playerActiveCard = playerHand.splice(selectedCardIndex, 1)[0];
+    if (zone === "field" && playerField.every(card => card !== null)) {
+        setText("battle-message", "Your Battlefield is full!");
+        return;
+    }
 
-    // Make sure the card has its current HP.
-    playerActiveCard.hp = Number(playerActiveCard.hp) || 1;
+    if (zone === "bench" && playerBench.length >= BENCH_LIMIT) {
+        setText("battle-message", "Your Bench is full!");
+        return;
+    }
+
+    const card = playerHand.splice(selectedCardIndex, 1)[0];
+
+    if (zone === "field") {
+        const slot = getEmptyFieldSlot(playerField);
+        playerField[slot] = card;
+    } else {
+        playerBench.push(card);
+    }
 
     selectedCardIndex = null;
 
-    // Display your active card.
-    displayFieldCard("player-field", playerActiveCard);
-
-    document.getElementById("battle-message").textContent =
-        "You played " + playerActiveCard.name +
-        "! End your turn for the NPC to respond.";
-
-    document.getElementById("play-card-button").disabled = true;
-    document.getElementById("end-turn-button").disabled = false;
-
     displayPlayerHand();
-    updateBattleDisplay();
+    updateAllDisplays();
+
+    const fieldCount = playerField.filter(card => card !== null).length;
+    const benchCount = playerBench.length;
+
+    setText(
+        "battle-message",
+        `Setup: ${fieldCount}/2 Battlefield cards and ${benchCount}/3 Bench cards placed.`
+    );
+
+    if (fieldCount === FIELD_LIMIT && benchCount === BENCH_LIMIT) {
+        finishSetup();
+    }
 }
 
 
+function finishSetup() {
+    battleStarted = true;
+    playerTurn = true;
+    actionTaken = false;
 
-/* =================================
-   COMBAT SYSTEM
-================================= */
+    getElement("setup-controls").style.display = "none";
+    getElement("battle-controls").style.display = "flex";
 
-// Make the two active cards attack each other.
-function resolveCombat() {
-
-    if (!playerActiveCard || !opponentActiveCard) {
-        return;
-    }
-
-    // Player attacks first.
-    opponentActiveCard.hp -= playerActiveCard.attack;
-
-    let message =
-        playerActiveCard.name + " dealt " +
-        playerActiveCard.attack + " damage!";
-
-    // Check whether the NPC card was defeated.
-    if (opponentActiveCard.hp <= 0) {
-
-        message += " " + opponentActiveCard.name + " was defeated!";
-
-        opponentActiveCard = null;
-
-        displayFieldCard("opponent-field", null);
-
-        document.getElementById("battle-message").textContent = message;
-
-        return;
-    }
-
-    // NPC counterattacks if it survives.
-    playerActiveCard.hp -= opponentActiveCard.attack;
-
-    message += " " + opponentActiveCard.name +
-        " counterattacked for " + opponentActiveCard.attack + " damage!";
-
-    // Check whether the player's card was defeated.
-    if (playerActiveCard.hp <= 0) {
-
-        message += " Your " + playerActiveCard.name + " was defeated!";
-
-        playerActiveCard = null;
-
-        displayFieldCard("player-field", null);
-    }
-
-    // Update both battlefield displays.
-    displayFieldCard("player-field", playerActiveCard);
-    displayFieldCard("opponent-field", opponentActiveCard);
-
-    document.getElementById("battle-message").textContent = message;
+    startPlayerTurn();
 }
 
 
-
 /* =================================
-   END TURN
+   TURN START
 ================================= */
 
-function endTurn() {
+function startPlayerTurn() {
+    if (battleFinished) return;
 
-    if (battleFinished || !playerActiveCard) {
-        return;
+    playerTurn = true;
+    actionTaken = false;
+
+    selectedBenchIndex = null;
+    selectedAttackerIndex = null;
+    selectedTargetIndex = null;
+
+    drawCards("player", 2);
+
+    setText("turn-indicator", "YOUR TURN");
+
+    setText(
+        "battle-message",
+        "Your turn! Choose a Battlefield card to attack, or replace a defeated card."
+    );
+
+    updateAllDisplays();
+    updateButtons();
+}
+
+
+function startOpponentTurn() {
+    if (battleFinished) return;
+
+    playerTurn = false;
+    actionTaken = false;
+
+    drawCards("opponent", 2);
+
+    setText("turn-indicator", opponent.name + "'S TURN");
+
+    setText("battle-message", opponent.name + " is thinking...");
+
+    updateAllDisplays();
+
+    // A short delay makes the NPC turn easier to follow.
+    setTimeout(() => {
+        if (!battleFinished) {
+            opponentTakeTurn();
+        }
+    }, 800);
+}
+
+
+/* =================================
+   DISPLAY PLAYER HAND
+================================= */
+
+function displayPlayerHand() {
+    const container = getElement("player-hand");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    playerHand.forEach((card, index) => {
+        const element = document.createElement("div");
+
+        element.className = "battle-card";
+
+        if (selectedCardIndex === index) {
+            element.classList.add("selected");
+        }
+
+        element.innerHTML = `
+            <h3></h3>
+            <p>Rarity: <span></span></p>
+            <p>⚔️ ATK: ${card.attack}</p>
+            <p>❤️ HP: ${card.currentHp}</p>
+        `;
+
+        element.querySelector("h3").textContent = card.name;
+        element.querySelector("span").textContent = card.rarity || "Common";
+
+        element.addEventListener("click", () => {
+            selectCard(index);
+        });
+
+        container.appendChild(element);
+    });
+
+    if (playerHand.length === 0) {
+        container.innerHTML = "<p>Your hand is empty.</p>";
     }
+}
 
-    // If the NPC has no active card, draw one.
-    if (!opponentActiveCard) {
 
-        opponentActiveCard = opponentHand.pop();
+/* =================================
+   DISPLAY BATTLEFIELD
+================================= */
 
-        // No more NPC cards available.
-        if (!opponentActiveCard) {
-            finishBattle();
+function displayField(containerId, field, isPlayer) {
+    const container = getElement(containerId);
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    field.forEach((card, index) => {
+        const element = document.createElement("div");
+
+        if (!card) {
+            element.className = "empty-slot";
+            element.textContent = "Empty Slot";
+            container.appendChild(element);
             return;
         }
 
-        // Give the NPC card its starting HP.
-        opponentActiveCard.hp = Number(opponentActiveCard.hp) || 1;
+        element.className = "field-card";
 
-        displayFieldCard("opponent-field", opponentActiveCard);
-    }
+        if (
+            isPlayer &&
+            selectedAttackerIndex === index
+        ) {
+            element.classList.add("selected");
+        }
 
-    // Both active cards now fight.
-    resolveCombat();
+        if (
+            !isPlayer &&
+            selectedTargetIndex === index
+        ) {
+            element.classList.add("selected");
+        }
 
-    // Check whether either side has run out of cards.
-    if (!playerActiveCard && playerDeck.length === 0 && playerHand.length === 0) {
-        finishBattle();
-        return;
-    }
+        element.innerHTML = `
+            <h3></h3>
+            <p>⚔️ ATK: ${card.attack}</p>
+            <p>❤️ HP: ${card.currentHp}/${card.maxHp}</p>
+        `;
 
-    if (!opponentActiveCard && opponentDeck.length === 0 && opponentHand.length === 0) {
-        finishBattle();
-        return;
-    }
+        element.querySelector("h3").textContent = card.name;
 
-    // Draw replacement cards if needed.
-    drawCards();
+        element.addEventListener("click", () => {
+            if (!battleStarted || battleFinished || !playerTurn || actionTaken) {
+                return;
+            }
 
-    // Refresh the displays.
-    displayPlayerHand();
-    updateBattleDisplay();
+            if (isPlayer) {
+                selectAttacker(index);
+            } else {
+                selectTarget(index);
+            }
+        });
 
-    // Allow the player to play another card if their field is empty.
-    document.getElementById("play-card-button").disabled =
-        Boolean(playerActiveCard);
-
-    document.getElementById("end-turn-button").disabled =
-        !playerActiveCard;
+        container.appendChild(element);
+    });
 }
 
+
+/* =================================
+   DISPLAY PLAYER BENCH
+================================= */
+
+function displayPlayerBench() {
+    const container = getElement("player-bench");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < BENCH_LIMIT; i++) {
+        const card = playerBench[i];
+
+        const element = document.createElement("div");
+
+        element.className = "empty-slot";
+
+        if (card) {
+            element.className = "field-card";
+
+            if (selectedBenchIndex === i) {
+                element.classList.add("selected");
+            }
+
+            element.innerHTML = `
+                <h3></h3>
+                <p>⚔️ ATK: ${card.attack}</p>
+                <p>❤️ HP: ${card.currentHp}/${card.maxHp}</p>
+            `;
+
+            element.querySelector("h3").textContent = card.name;
+
+            element.addEventListener("click", () => {
+                selectBenchCard(i);
+            });
+        } else {
+            element.textContent = "Empty Slot";
+        }
+
+        container.appendChild(element);
+    }
+}
+
+
+/* =================================
+   HIDDEN NPC BENCH
+================================= */
+
+function displayOpponentBench() {
+    const container = getElement("opponent-bench");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < BENCH_LIMIT; i++) {
+        const element = document.createElement("div");
+
+        element.className = "empty-slot";
+
+        if (opponentBench[i]) {
+            element.textContent = "Hidden Card";
+        } else {
+            element.textContent = "Empty Slot";
+        }
+
+        container.appendChild(element);
+    }
+}
+
+
+/* =================================
+   UPDATE ALL DISPLAYS
+================================= */
+
+function updateAllDisplays() {
+    displayPlayerHand();
+
+    displayField("player-field", playerField, true);
+    displayField("opponent-field", opponentField, false);
+
+    displayPlayerBench();
+    displayOpponentBench();
+
+    setText("player-deck-count", playerDeck.length);
+    setText("opponent-deck-count", opponentDeck.length);
+
+    setText("player-discard-count", playerDiscard.length);
+    setText("opponent-discard-count", opponentDiscard.length);
+
+    setText("player-hand-count", playerHand.length);
+    setText("opponent-hand-count", opponentHand.length);
+
+    updateButtons();
+}
+
+
+/* =================================
+   SELECT BATTLEFIELD CARDS
+================================= */
+
+function selectAttacker(index) {
+    if (!playerTurn || actionTaken || !playerField[index]) return;
+
+    selectedAttackerIndex = index;
+    selectedTargetIndex = null;
+
+    setText(
+        "battle-message",
+        "Attacker selected: " + playerField[index].name +
+        ". Now choose an opposing Battlefield card."
+    );
+
+    updateAllDisplays();
+}
+
+
+function selectTarget(index) {
+    if (
+        !playerTurn ||
+        actionTaken ||
+        selectedAttackerIndex === null ||
+        !opponentField[index]
+    ) {
+        return;
+    }
+
+    selectedTargetIndex = index;
+
+    setText(
+        "battle-message",
+        playerField[selectedAttackerIndex].name +
+        " will attack " + opponentField[index].name + "."
+    );
+
+    updateAllDisplays();
+}
+
+
+/* =================================
+   SELECT BENCH CARD
+================================= */
+
+function selectBenchCard(index) {
+    if (!playerTurn || actionTaken || !playerBench[index]) return;
+
+    selectedBenchIndex = index;
+
+    selectedAttackerIndex = null;
+    selectedTargetIndex = null;
+
+    setText(
+        "battle-message",
+        "Selected " + playerBench[index].name +
+        ". Press Replace Card to move it to your Battlefield."
+    );
+
+    updateAllDisplays();
+}
+
+
+/* =================================
+   PLAYER ATTACK
+================================= */
+
+function attackSelectedCard() {
+    if (battleFinished || !playerTurn || actionTaken) return;
+
+    if (selectedAttackerIndex === null || selectedTargetIndex === null) {
+        setText("battle-message", "Choose your attacker and an opposing target!");
+        return;
+    }
+
+    const attacker = playerField[selectedAttackerIndex];
+    const target = opponentField[selectedTargetIndex];
+
+    if (!attacker || !target) return;
+
+    const damage = attacker.attack;
+
+    target.currentHp -= damage;
+
+    let message =
+        attacker.name + " attacked " + target.name +
+        " for " + damage + " damage!";
+
+    if (target.currentHp <= 0) {
+        message += " " + target.name + " was defeated!";
+
+        opponentDiscard.push(target);
+        opponentField[selectedTargetIndex] = null;
+    }
+
+    selectedAttackerIndex = null;
+    selectedTargetIndex = null;
+
+    actionTaken = true;
+
+    updateAllDisplays();
+
+    if (!getLivingCards(opponentField, opponentBench)) {
+        setText("battle-message", message);
+        finishBattle(true);
+        return;
+    }
+
+    setText("battle-message", message);
+
+    setTimeout(() => {
+        if (!battleFinished) {
+            startOpponentTurn();
+        }
+    }, 800);
+}
+
+
+/* =================================
+   PLAYER REPLACEMENT
+================================= */
+
+function replaceSelectedCard() {
+    if (battleFinished || !playerTurn || actionTaken) return;
+
+    if (selectedBenchIndex === null || !playerBench[selectedBenchIndex]) {
+        setText("battle-message", "Select a card from your Bench first!");
+        return;
+    }
+
+    const emptySlot = getEmptyFieldSlot(playerField);
+
+    if (emptySlot === -1) {
+        setText("battle-message", "Your Battlefield has no empty slots!");
+        return;
+    }
+
+    const card = playerBench.splice(selectedBenchIndex, 1)[0];
+
+    playerField[emptySlot] = card;
+
+    selectedBenchIndex = null;
+    selectedAttackerIndex = null;
+    selectedTargetIndex = null;
+
+    actionTaken = true;
+
+    updateAllDisplays();
+
+    setText(
+        "battle-message",
+        card.name + " moved from your Bench to your Battlefield. Your turn is over!"
+    );
+
+    setTimeout(() => {
+        if (!battleFinished) {
+            startOpponentTurn();
+        }
+    }, 800);
+}
+
+
+/* =================================
+   END TURN / PASS
+================================= */
+
+function endTurn() {
+    if (battleFinished || !playerTurn || actionTaken) return;
+
+    actionTaken = true;
+
+    selectedAttackerIndex = null;
+    selectedTargetIndex = null;
+    selectedBenchIndex = null;
+
+    setText("battle-message", "You passed your turn.");
+
+    updateAllDisplays();
+
+    setTimeout(() => {
+        if (!battleFinished) {
+            startOpponentTurn();
+        }
+    }, 800);
+}
+
+
+/* =================================
+   NPC AI
+================================= */
+
+// Difficulty 1: mostly random decisions.
+// Difficulty 2: looks for reasonable attacks.
+// Difficulty 3: prefers defeating cards.
+// Difficulty 4: considers threats and card value.
+// Difficulty 5: makes highly calculated decisions.
+
+function getBestNpcAttack() {
+    const possibleAttacks = [];
+
+    opponentField.forEach((attacker, attackerIndex) => {
+        if (!attacker) return;
+
+        playerField.forEach((target, targetIndex) => {
+            if (!target) return;
+
+            const lethal = attacker.attack >= target.currentHp;
+
+            const score =
+                (lethal ? 100 : 0) +
+                attacker.attack -
+                target.currentHp * 0.2 +
+                target.attack * 0.15;
+
+            possibleAttacks.push({
+                attackerIndex,
+                targetIndex,
+                score,
+                lethal
+            });
+        });
+    });
+
+    if (possibleAttacks.length === 0) return null;
+
+    possibleAttacks.sort((a, b) => b.score - a.score);
+
+    if (opponent.difficulty === 1) {
+        return getRandomItem(possibleAttacks);
+    }
+
+    if (opponent.difficulty === 2) {
+        return possibleAttacks[0];
+    }
+
+    if (opponent.difficulty === 3) {
+        const lethalAttacks = possibleAttacks.filter(move => move.lethal);
+
+        return lethalAttacks.length > 0
+            ? lethalAttacks[0]
+            : possibleAttacks[0];
+    }
+
+    if (opponent.difficulty === 4) {
+        return possibleAttacks[0];
+    }
+
+    // Ultimate Bum: usually chooses the strongest calculated attack.
+    // Rarely makes a less optimal choice.
+    if (Math.random() < 0.03 && possibleAttacks.length > 1) {
+        return possibleAttacks[1];
+    }
+
+    return possibleAttacks[0];
+}
+
+
+function shouldNpcReplace() {
+    const emptySlot = getEmptyFieldSlot(opponentField);
+
+    if (emptySlot === -1 || opponentBench.length === 0) {
+        return false;
+    }
+
+    const survivingCards = opponentField.filter(card => card !== null);
+
+    // If no Battlefield cards remain, replacement is necessary.
+    if (survivingCards.length === 0) {
+        return true;
+    }
+
+    // Easy NPCs sometimes replace randomly.
+    if (opponent.difficulty === 1) {
+        return Math.random() < 0.25;
+    }
+
+    if (opponent.difficulty === 2) {
+        return Math.random() < 0.4;
+    }
+
+    const strongestBenchCard = opponentBench.reduce((best, card) => {
+        const score = card.attack + card.currentHp * 0.25;
+
+        return !best ||
+            score > best.attack + best.currentHp * 0.25
+            ? card
+            : best;
+    }, null);
+
+    const weakestFieldCard = survivingCards.reduce((weakest, card) => {
+        const score = card.attack + card.currentHp * 0.25;
+
+        return !weakest ||
+            score < weakest.attack + weakest.currentHp * 0.25
+            ? card
+            : weakest;
+    }, null);
+
+    const benchScore =
+        strongestBenchCard.attack +
+        strongestBenchCard.currentHp * 0.25;
+
+    const fieldScore =
+        weakestFieldCard.attack +
+        weakestFieldCard.currentHp * 0.25;
+
+    if (opponent.difficulty === 3) {
+        return benchScore > fieldScore * 1.3;
+    }
+
+    if (opponent.difficulty === 4) {
+        return benchScore > fieldScore * 1.1;
+    }
+
+    return benchScore > fieldScore;
+}
+
+
+/* =================================
+   NPC REPLACEMENT
+================================= */
+
+function npcReplaceCard() {
+    const emptySlot = getEmptyFieldSlot(opponentField);
+
+    if (emptySlot === -1 || opponentBench.length === 0) {
+        return false;
+    }
+
+    let selectedIndex = 0;
+
+    if (opponent.difficulty >= 3) {
+        let bestScore = -Infinity;
+
+        opponentBench.forEach((card, index) => {
+            const score = card.attack + card.currentHp * 0.25;
+
+            if (score > bestScore) {
+                bestScore = score;
+                selectedIndex = index;
+            }
+        });
+    } else {
+        selectedIndex = Math.floor(Math.random() * opponentBench.length);
+    }
+
+    const card = opponentBench.splice(selectedIndex, 1)[0];
+
+    opponentField[emptySlot] = card;
+
+    setText(
+        "battle-message",
+        opponent.name + " moved a card from its Bench to its Battlefield."
+    );
+
+    return true;
+}
+
+
+/* =================================
+   NPC ATTACK
+================================= */
+
+function npcAttack(move) {
+    if (!move) return;
+
+    const attacker = opponentField[move.attackerIndex];
+    const target = playerField[move.targetIndex];
+
+    if (!attacker || !target) return;
+
+    const damage = attacker.attack;
+
+    target.currentHp -= damage;
+
+    let message =
+        opponent.name + "'s " + attacker.name +
+        " attacked your " + target.name +
+        " for " + damage + " damage!";
+
+    if (target.currentHp <= 0) {
+        message += " Your " + target.name + " was defeated!";
+
+        playerDiscard.push(target);
+        playerField[move.targetIndex] = null;
+    }
+
+    setText("battle-message", message);
+
+    updateAllDisplays();
+}
+
+
+/* =================================
+   NPC TURN
+================================= */
+
+function opponentTakeTurn() {
+    if (battleFinished) return;
+
+    if (!getLivingCards(opponentField, opponentBench)) {
+        finishBattle(true);
+        return;
+    }
+
+    if (!getLivingCards(playerField, playerBench)) {
+        finishBattle(false);
+        return;
+    }
+
+    // NPC must replace if its Battlefield is empty.
+    if (opponentField.every(card => card === null)) {
+        if (npcReplaceCard()) {
+            finishOpponentTurn();
+            return;
+        }
+    }
+
+    // NPC may choose to replace a card instead of attacking.
+    if (shouldNpcReplace()) {
+        if (npcReplaceCard()) {
+            finishOpponentTurn();
+            return;
+        }
+    }
+
+    const move = getBestNpcAttack();
+
+    if (move) {
+        npcAttack(move);
+    } else {
+        setText("battle-message", opponent.name + " could not attack.");
+    }
+
+    if (!getLivingCards(playerField, playerBench)) {
+        finishBattle(false);
+        return;
+    }
+
+    finishOpponentTurn();
+}
+
+
+function finishOpponentTurn() {
+    if (battleFinished) return;
+
+    if (!getLivingCards(playerField, playerBench)) {
+        finishBattle(false);
+        return;
+    }
+
+    if (!getLivingCards(opponentField, opponentBench)) {
+        finishBattle(true);
+        return;
+    }
+
+    setTimeout(() => {
+        if (!battleFinished) {
+            startPlayerTurn();
+        }
+    }, 800);
+}
+
+
+/* =================================
+   BUTTON STATES
+================================= */
+
+function updateButtons() {
+    const setupControls = getElement("setup-controls");
+    const battleControls = getElement("battle-controls");
+
+    if (!setupControls || !battleControls) return;
+
+    if (!battleStarted) {
+        getElement("place-field-button").disabled =
+            selectedCardIndex === null ||
+            playerField.every(card => card !== null);
+
+        getElement("place-bench-button").disabled =
+            selectedCardIndex === null ||
+            playerBench.length >= BENCH_LIMIT;
+
+        return;
+    }
+
+    const canAct = playerTurn && !actionTaken && !battleFinished;
+
+    getElement("attack-button").disabled =
+        !canAct ||
+        selectedAttackerIndex === null ||
+        selectedTargetIndex === null;
+
+    getElement("replace-card-button").disabled =
+        !canAct ||
+        selectedBenchIndex === null ||
+        getEmptyFieldSlot(playerField) === -1;
+
+    getElement("end-turn-button").disabled = !canAct;
+}
 
 
 /* =================================
    FINISH BATTLE
 ================================= */
 
-function finishBattle() {
+function finishBattle(playerWon) {
+    if (battleFinished) return;
 
     battleFinished = true;
 
-    document.getElementById("play-card-button").disabled = true;
-    document.getElementById("end-turn-button").disabled = true;
+    getElement("setup-controls").style.display = "none";
 
-    // Check whether the player still has cards.
-    const playerHasCards =
-        playerActiveCard || playerHand.length > 0 || playerDeck.length > 0;
+    getElement("attack-button").disabled = true;
+    getElement("replace-card-button").disabled = true;
+    getElement("end-turn-button").disabled = true;
 
-    if (!playerHasCards) {
+    setText("turn-indicator", "BATTLE FINISHED");
 
-        document.getElementById("battle-message").textContent =
+    if (!playerWon) {
+        setText(
+            "battle-message",
             "DEFEAT! " + opponent.name +
-            " defeated all your cards. Better luck next time!";
-
+            " defeated all your Battlefield and Bench cards. Better luck next time!"
+        );
     } else {
-
-        // Load defeated NPCs.
         let defeatedNPCs = JSON.parse(
             localStorage.getItem("myGameDefeatedNPCs") || "[]"
         );
 
-        // Award Coins only for the first victory.
         if (!defeatedNPCs.includes(npcId)) {
-
             defeatedNPCs.push(npcId);
 
             localStorage.setItem(
@@ -471,29 +1187,30 @@ function finishBattle() {
 
             localStorage.setItem("myGameCoins", coins);
 
-            document.getElementById("battle-message").textContent =
+            setText(
+                "battle-message",
                 "VICTORY! You defeated " + opponent.name +
-                " and earned " + opponent.reward + " Coins!";
-
+                " and earned " + opponent.reward + " Coins!"
+            );
         } else {
-
-            document.getElementById("battle-message").textContent =
-                "VICTORY! You defeated " + opponent.name +
-                " again!";
+            setText(
+                "battle-message",
+                "VICTORY! You defeated " + opponent.name + " again!"
+            );
         }
 
-        // Award 50 XP for every victory.
         addXP(50);
 
-        // Add XP information to the victory message.
-        document.getElementById("battle-message").textContent +=
-            " You earned 50 XP!";
+        const message = getElement("battle-message");
+
+        message.textContent += " You earned 50 XP!";
     }
 
-    document.getElementById("player-hand").innerHTML =
+    getElement("player-hand").innerHTML =
         "<p>Battle finished.</p>";
-}
 
+    updateAllDisplays();
+}
 
 
 /* =================================
@@ -506,60 +1223,7 @@ function goBackToNPCs() {
 
 
 /* =================================
-   START BATTLE
+   START THE GAME
 ================================= */
 
-/* =================================
-   START BATTLE
-================================= */
-
-function startBattle() {
-
-    // Check whether the NPC exists.
-    if (!opponent) {
-        alert("Invalid opponent!");
-        goBackToNPCs();
-        return;
-    }
-
-    // Check whether the player has an Active Deck.
-    if (playerDeck.length === 0) {
-
-        document.getElementById("battle-message").textContent =
-            "You need to build and save an Active Deck before battling!";
-
-        document.getElementById("play-card-button").disabled = true;
-        document.getElementById("end-turn-button").disabled = true;
-
-        return;
-    }
-
-    // Reset the battlefield.
-    playerActiveCard = null;
-    opponentActiveCard = null;
-
-    document.getElementById("player-field").innerHTML = "";
-    document.getElementById("opponent-field").innerHTML = "";
-
-    // Display NPC information.
-    document.getElementById("opponent-name").textContent =
-        opponent.name;
-
-    document.getElementById("opponent-theme").textContent =
-        "Theme: " + opponent.theme;
-
-    // Prepare the starting hands.
-    drawCards();
-
-    displayPlayerHand();
-    updateBattleDisplay();
-
-    document.getElementById("play-card-button").disabled = false;
-    document.getElementById("end-turn-button").disabled = true;
-
-    document.getElementById("battle-message").textContent =
-        "Battle started! Choose a card to play.";
-}
-
-// Start the game.
 startBattle();

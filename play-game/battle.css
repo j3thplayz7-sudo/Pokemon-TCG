@@ -1,5 +1,8 @@
 
-/* General styling */
+/* =================================
+   GENERAL STYLING
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -13,15 +16,17 @@ body {
     min-height: 100vh;
 }
 
-/* Main battle screen */
 .battle-screen {
-    width: 90%;
-    max-width: 1200px;
+    width: 92%;
+    max-width: 1250px;
     margin: auto;
     padding: 30px 0;
 }
 
-/* Battle heading */
+/* =================================
+   HEADER
+================================= */
+
 .battle-header {
     text-align: center;
     margin-bottom: 25px;
@@ -42,76 +47,84 @@ body {
     margin-top: 6px;
 }
 
-/* Battle area */
-.battle-area {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+#turn-indicator {
+    margin-top: 15px;
+    color: #facc15;
+    font-size: 20px;
 }
 
-/* Player and opponent areas */
-.player-area {
+/* =================================
+   PLAYER AREAS
+================================= */
+
+.battle-player {
     background: #1e293b;
     border: 2px solid #475569;
     border-radius: 15px;
     padding: 20px;
-    min-height: 170px;
+    margin-bottom: 18px;
 }
 
-.player-area h2 {
-    margin-bottom: 8px;
-}
-
-.player-area p {
-    color: #cbd5e1;
-    margin-bottom: 12px;
-}
-
-/* Opponent area */
-.opponent-area {
-    border-color: #b45353;
-}
-
-/* Card fields */
-.card-field {
-    min-height: 90px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    color: #94a3b8;
-}
-
-/* Battle messages */
-.battle-message {
-    background: #0f172a;
-    border: 1px solid #38bdf8;
-    border-radius: 10px;
-    padding: 15px;
-    text-align: center;
-    font-weight: bold;
-    color: #bae6fd;
-}
-
-/* Hand section */
-.hand-section {
-    margin-top: 30px;
-}
-
-.hand-section h2 {
+.battle-player h2 {
     text-align: center;
     margin-bottom: 18px;
 }
 
-/* Cards in player's hand */
-.hand-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
+.battle-player h3 {
+    margin: 20px 0 12px;
+    text-align: center;
+    color: #cbd5e1;
 }
 
-/* Individual card */
+.opponent-area {
+    border-color: #b45353;
+}
+
+/* =================================
+   BATTLEFIELD
+================================= */
+
+.battlefield {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.empty-slot {
+    min-height: 150px;
+    border: 2px dashed #64748b;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+/* =================================
+   BENCH
+================================= */
+
+.bench-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.bench-container .empty-slot {
+    min-height: 105px;
+    font-size: 14px;
+}
+
+/* =================================
+   CARDS
+================================= */
+
 .battle-card {
     background: #334155;
     border: 2px solid #64748b;
@@ -123,7 +136,7 @@ body {
 }
 
 .battle-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: #38bdf8;
 }
 
@@ -143,23 +156,92 @@ body {
     margin: 6px 0;
 }
 
-/* Cards played onto the field */
 .field-card {
     background: #334155;
     border: 2px solid #38bdf8;
-    border-radius: 10px;
-    padding: 12px;
-    min-width: 120px;
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     color: white;
 }
 
 .field-card h3 {
-    font-size: 15px;
-    margin-bottom: 6px;
+    font-size: 16px;
+    margin-bottom: 10px;
 }
 
-/* Battle buttons */
+.field-card p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* =================================
+   PILE INFORMATION
+================================= */
+
+.pile-information {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+    padding: 12px;
+    background: #0f172a;
+    border-radius: 10px;
+}
+
+.pile-information p {
+    color: #cbd5e1;
+    margin: 0;
+}
+
+/* =================================
+   BATTLE MESSAGE
+================================= */
+
+.battle-message {
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    color: #bae6fd;
+    margin: 18px 0;
+}
+
+/* =================================
+   PLAYER HAND
+================================= */
+
+.hand-section {
+    margin-top: 30px;
+    background: #1e293b;
+    border: 2px solid #475569;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.hand-section h2 {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.hand-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+/* =================================
+   BATTLE CONTROLS
+================================= */
+
 .battle-controls {
     display: flex;
     justify-content: center;
@@ -186,8 +268,8 @@ body {
 .battle-controls button:disabled {
     background: #475569;
     cursor: not-allowed;
+    opacity: 0.65;
 }
-
 
 /* =================================
    LEVEL UP POPUP
@@ -261,18 +343,53 @@ body {
     }
 }
 
+/* =================================
+   RESPONSIVE LAYOUT
+================================= */
 
-/* Responsive layout */
 @media (max-width: 600px) {
+
     .battle-screen {
         width: 94%;
+        padding-top: 20px;
     }
 
     .battle-header h1 {
         font-size: 29px;
     }
 
+    .battlefield {
+        gap: 8px;
+    }
+
+    .field-card {
+        padding: 8px;
+        min-height: 135px;
+    }
+
+    .empty-slot {
+        min-height: 135px;
+    }
+
+    .bench-container {
+        gap: 7px;
+    }
+
+    .bench-container .empty-slot {
+        min-height: 85px;
+        font-size: 11px;
+    }
+
+    .pile-information {
+        gap: 12px;
+        font-size: 12px;
+    }
+
     .hand-container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .level-up-content {
+        padding: 25px;
     }
 }

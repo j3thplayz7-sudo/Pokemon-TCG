@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Card Battle</title>
+    <title>TCG Battle</title>
 
     <link rel="stylesheet" href="battle.css">
 </head>
@@ -15,69 +15,123 @@
 
     <main class="battle-screen">
 
-        <!-- Battle heading -->
         <header class="battle-header">
             <h1>TCG Battle</h1>
             <h2 id="opponent-name">Opponent</h2>
             <p id="opponent-theme">Opponent Theme</p>
+            <h3 id="turn-indicator">Battle Setup</h3>
         </header>
 
-        <!-- Opponent's information -->
-        <section class="battle-area">
+        <!-- OPPONENT AREA -->
+        <section class="battle-player opponent-area">
 
-            <div class="player-area opponent-area">
-                <h2>Opponent</h2>
-                <p>Cards remaining: <span id="opponent-cards">0</span></p>
-                <div id="opponent-field" class="card-field">
-                    No cards played yet.
-                </div>
+            <h2>Opponent's Battlefield</h2>
+
+            <div id="opponent-field" class="battlefield">
+                <div class="empty-slot">Slot 1</div>
+                <div class="empty-slot">Slot 2</div>
             </div>
 
-            <!-- Battle messages -->
-            <div class="battle-message" id="battle-message">
-                The battle is about to begin!
+            <h3>Opponent's Bench</h3>
+
+            <div id="opponent-bench" class="bench-container">
+                <div class="empty-slot">Bench 1</div>
+                <div class="empty-slot">Bench 2</div>
+                <div class="empty-slot">Bench 3</div>
             </div>
 
-            <!-- Player's information -->
-            <div class="player-area">
-                <h2>You</h2>
-                <p>Cards remaining: <span id="player-cards">0</span></p>
-                <div id="player-field" class="card-field">
-                    No cards played yet.
-                </div>
+            <div class="pile-information">
+                <p>Draw Pile: <span id="opponent-deck-count">0</span></p>
+                <p>Discard Pile: <span id="opponent-discard-count">0</span></p>
+                <p>Hand: <span id="opponent-hand-count">0</span></p>
             </div>
 
         </section>
 
-        <!-- Player's hand -->
+        <!-- BATTLE MESSAGE -->
+        <div class="battle-message" id="battle-message">
+            The battle is about to begin!
+        </div>
+
+        <!-- PLAYER AREA -->
+        <section class="battle-player">
+
+            <h2>Your Battlefield</h2>
+
+            <div id="player-field" class="battlefield">
+                <div class="empty-slot">Slot 1</div>
+                <div class="empty-slot">Slot 2</div>
+            </div>
+
+            <h3>Your Bench</h3>
+
+            <div id="player-bench" class="bench-container">
+                <div class="empty-slot">Bench 1</div>
+                <div class="empty-slot">Bench 2</div>
+                <div class="empty-slot">Bench 3</div>
+            </div>
+
+            <div class="pile-information">
+                <p>Draw Pile: <span id="player-deck-count">0</span></p>
+                <p>Discard Pile: <span id="player-discard-count">0</span></p>
+            </div>
+
+        </section>
+
+        <!-- PLAYER HAND -->
         <section class="hand-section">
-            <h2>Your Hand</h2>
+
+            <h2>Your Hand (<span id="player-hand-count">0</span>/7)</h2>
 
             <div id="player-hand" class="hand-container">
-                <!-- JavaScript will display cards here -->
+                <!-- JavaScript displays cards here -->
             </div>
+
         </section>
 
-        <!-- Battle controls -->
-        <section class="battle-controls">
-            <button id="play-card-button" onclick="playSelectedCard()">
-                Play Selected Card
+        
+        <!-- SETUP CONTROLS -->
+        <section id="setup-controls" class="battle-controls">
+
+            <button id="place-field-button" onclick="placeSelectedCard('field')">
+                Place on Battlefield
             </button>
 
-            <button id="end-turn-button" onclick="endTurn()">
+            <button id="place-bench-button" onclick="placeSelectedCard('bench')">
+                Place on Bench
+            </button>
+
+        </section>
+
+        <!-- BATTLE CONTROLS -->
+        <section id="battle-controls" class="battle-controls">
+
+            <button id="attack-button" onclick="attackSelectedCard()" disabled>
+                Attack
+            </button>
+
+            <button id="replace-card-button" onclick="replaceSelectedCard()" disabled>
+                Replace Card
+            </button>
+
+            <button id="end-turn-button" onclick="endTurn()" disabled>
                 End Turn
             </button>
 
             <button onclick="goBackToNPCs()">
                 Leave Battle
             </button>
+
         </section>
+
 
     </main>
 
     <!-- LEVEL UP POPUP -->
     <div id="level-up-popup" class="level-up-popup">
+
         <div class="level-up-content">
+
             <h1>🎉 LEVEL UP! 🎉</h1>
 
             <h2 id="level-up-number">Level 2</h2>
@@ -87,7 +141,9 @@
             <button onclick="closeLevelUpPopup()">
                 Awesome!
             </button>
+
         </div>
+
     </div>
 
     <script src="../script.js"></script>
@@ -96,3 +152,4 @@
 </body>
 
 </html>
+
