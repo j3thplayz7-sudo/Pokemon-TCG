@@ -118,28 +118,51 @@
 
             <div class="card-details-content">
 
-                <!-- Close button -->
+                
                 <button class="close-button" onclick="closeCardDetails()">
                     &times;
                 </button>
 
-                <!-- Card information -->
-                <div class="card-details-info">
+                <div class="card-details-layout">
 
-                    <h2 id="details-name">Card Name</h2>
+                    <!-- Left: Card Artwork -->
+                    <div class="card-details-artwork">
+                        <img id="details-artwork"
+                            src=""
+                            alt="Card Artwork"
+                            class="hidden">
+                    </div>
 
-                    <p id="details-rarity">Rarity</p>
+                    <!-- Right: Card Information -->
+                    <div class="card-details-info">
 
-                    <p id="details-description">
-                        Card description goes here.
-                    </p>
+                        <h2 id="details-name">Card Name</h2>
 
-                    <p>
-                        <strong>Owned:</strong>
-                        <span id="details-quantity">0</span>
-                    </p>
+                        <p id="details-rarity">Rarity</p>
+
+                        <p id="details-description">
+                            Card description goes here.
+                        </p>
+
+                        <p>
+                            <strong>⚔️ ATK:</strong>
+                            <span id="details-attack">0</span>
+                        </p>
+
+                        <p>
+                            <strong>❤️ HP:</strong>
+                            <span id="details-hp">0</span>
+                        </p>
+
+                        <p>
+                            <strong>Owned:</strong>
+                            <span id="details-quantity">0</span>
+                        </p>
+
+                    </div>
 
                 </div>
+
 
             </div>
 

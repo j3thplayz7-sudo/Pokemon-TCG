@@ -1,3 +1,10 @@
+// =================================
+// CARD ARTWORK DATABASE
+// =================================
+
+const CARD_ARTWORK = {
+    "Virgil van Dijk": "../images_2/van-dijk.webp.png"
+};
 
 // Store the player's collection
 let playerCollection = [];
@@ -204,6 +211,8 @@ function sortCards() {
 }
 
 
+
+
 // Open the Card Details popup
 function openCardDetails(card) {
 
@@ -214,15 +223,30 @@ function openCardDetails(card) {
     const rarity = document.getElementById("details-rarity");
     const description = document.getElementById("details-description");
     const quantity = document.getElementById("details-quantity");
+    const attack = document.getElementById("details-attack");
+    const hp = document.getElementById("details-hp");
+    const artwork = document.getElementById("details-artwork");
 
-    // Display the selected card's information
+    // Display card information
     name.textContent = card.name;
-
     rarity.textContent = card.rarity;
-
     description.textContent = card.description;
-
     quantity.textContent = card.quantity;
+
+    // Display card stats
+    attack.textContent = card.attack ?? 0;
+    hp.textContent = card.hp ?? card.currentHp ?? 0;
+
+    // Display card artwork if available
+    const artworkPath = CARD_ARTWORK[card.name];
+
+    if (artworkPath) {
+        artwork.src = artworkPath;
+        artwork.classList.remove("hidden");
+    } else {
+        artwork.src = "";
+        artwork.classList.add("hidden");
+    }
 
     // Show the popup
     modal.classList.remove("hidden");

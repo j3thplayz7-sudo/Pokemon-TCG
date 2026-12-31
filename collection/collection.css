@@ -261,6 +261,7 @@ h1 {
     z-index: 1000;
 }
 
+
 /* Popup window */
 .card-details-content {
     position: relative;
@@ -268,13 +269,11 @@ h1 {
     background: linear-gradient(135deg, #1e293b, #312e81);
 
     width: 90%;
-    max-width: 450px;
+    max-width: 750px;
 
     padding: 35px;
 
     border-radius: 20px;
-
-    text-align: center;
 
     color: white;
 
@@ -282,6 +281,87 @@ h1 {
 
     animation: popupAppear 0.25s ease;
 }
+
+/* Horizontal card details layout */
+.card-details-layout {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Artwork on the left */
+.card-details-artwork {
+    flex: 0 0 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-details-artwork img {
+    width: 100%;
+    max-width: 280px;
+    max-height: 380px;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* Information on the right */
+.card-details-info {
+    flex: 1;
+    text-align: left;
+    min-width: 0;
+}
+
+.card-details-info h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.card-details-info p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    .card-details-content {
+        padding: 25px 18px;
+    }
+
+    .card-details-layout {
+        gap: 15px;
+    }
+
+    .card-details-artwork {
+        flex-basis: 42%;
+    }
+
+    .card-details-info h2 {
+        font-size: 20px;
+    }
+}
+
+
+
+/* Card artwork inside details popup */
+.card-details-artwork {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-details-artwork img {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
 
 /* Close button */
 .close-button {

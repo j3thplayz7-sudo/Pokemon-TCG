@@ -1,3 +1,11 @@
+// =================================
+// STARTING PLAYER COINS
+// =================================
+
+if (localStorage.getItem("myGameCoins") === null) {
+    localStorage.setItem("myGameCoins", "5000");
+}
+
 
 /* =================================
    PLAYER DATA
