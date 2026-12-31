@@ -77,22 +77,22 @@ const packRates = {
     standard: {
         Common: 65,
         Rare: 25,
-        Epic: 8,
-        Legendary: 2
+        Epic: 9,
+        Legendary: 1
     },
 
     premium: {
-        Common: 40,
-        Rare: 35,
-        Epic: 18,
-        Legendary: 7
+        Common: 50,
+        Rare: 30,
+        Epic: 15,
+        Legendary: 5
     },
 
     special: {
-        Common: 20,
-        Rare: 35,
-        Epic: 30,
-        Legendary: 15
+        Common: 40,
+        Rare: 33,
+        Epic: 17,
+        Legendary: 10
     }
 
 };
