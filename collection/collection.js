@@ -3,7 +3,10 @@
 // =================================
 
 const CARD_ARTWORK = {
-    "Virgil van Dijk": "../images_2/van-dijk.webp.png"
+    "Virgil van Dijk": "../images_2/van-dijk.webp.png",
+    "Cristiano Ronaldo": "../images_2/cristiano-ronaldo.png",
+    "Paolo Maldini": "../images_2/paolo-maldini.png",
+    "Sergio Ramos": "../images_2/sergio-ramos.png",
 };
 
 // Store the player's collection
@@ -72,12 +75,12 @@ function displayCollection() {
             card => card.rarity.toLowerCase() === currentFilter
         );
 
-    // Filter cards according to the search text
+    // Filter cards according to search text
     filteredCards = filteredCards.filter(card =>
         card.name.toLowerCase().includes(searchText)
     );
 
-    // Sort cards by the selected option
+    // Sort cards
     const rarityOrder = {
         common: 1,
         rare: 2,
@@ -107,7 +110,7 @@ function displayCollection() {
 
     });
 
-    // Show a message if no cards match the filter
+    // Show a message if no cards match
     if (filteredCards.length === 0) {
 
         emptyMessage.textContent =
@@ -128,39 +131,44 @@ function displayCollection() {
         cardElement.classList.add("collection-card");
         cardElement.classList.add(card.rarity.toLowerCase());
 
-        
-    cardElement.innerHTML = `
-        ${card.name === "Virgil van Dijk" ? `
-            <img 
-                src="../images_2/van-dijk.webp.png" 
-                alt="Virgil van Dijk Card"
-                class="collection-card-image"
-            >
-        ` : ""}
+        // Get artwork from the artwork database
+        const artworkPath = CARD_ARTWORK[card.name];
 
-        <h3>${card.name}</h3>
+        cardElement.innerHTML = `
+            ${artworkPath ? `
+                <img
+                    src="${artworkPath}"
+                    alt="${card.name} Card"
+                    class="collection-card-image ${
+                        card.name === "Cristiano Ronaldo" || card.name === "Paolo Maldini" || card.name === "Sergio Ramos"
+                        ? "large-football-artwork"
+                        : ""
+                    }"
+                >
+            ` : ""}
 
-        <p class="rarity-label ${card.rarity.toLowerCase()}">
-            ${card.rarity}
-        </p>
+            <h3>${card.name}</h3>
 
-        <p>${card.description}</p>
+            <p class="rarity-label ${card.rarity.toLowerCase()}">
+                ${card.rarity}
+            </p>
 
-        <div class="card-stats">
-            <span>⚔️ ATK: ${card.attack ?? 0}</span>
-            <span>❤️ HP: ${card.hp ?? 0}</span>
-        </div>
+            <p>${card.description}</p>
 
-        <p><strong>Owned: ${card.quantity}</strong></p>
-    `;
+            <div class="card-stats">
+                <span>⚔️ ATK: ${card.attack ?? 0}</span>
+                <span>❤️ HP: ${card.hp ?? 0}</span>
+            </div>
 
+            <p><strong>Owned: ${card.quantity}</strong></p>
+        `;
 
         // Open card details when clicked
         cardElement.addEventListener("click", function() {
             openCardDetails(card);
         });
 
-        // Add card to the collection display
+        // Add card to collection display
         container.appendChild(cardElement);
 
     });

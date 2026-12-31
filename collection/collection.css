@@ -503,6 +503,12 @@ h1 {
     margin-top: 5px;
 }
 
+/* Enlarge Ronaldo and Maldini artwork */
+.collection-card-image.large-football-artwork {
+    transform: scale(1.2, 1.35);
+    transform-origin: center center;
+}
+
 /* Mobile adjustments */
 @media (max-width: 600px) {
     .collection-card-image {

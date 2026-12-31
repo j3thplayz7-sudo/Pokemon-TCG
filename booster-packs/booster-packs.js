@@ -17,7 +17,7 @@ const packPrices = {
 
 
 
-// Sample cards for testing the booster pack system
+//Sample cards for testing the booster pack system
 const sampleCards = [
     {
         name: "Flame Knight",
@@ -66,7 +66,28 @@ const sampleCards = [
     rarity: "Legendary",
     attack: 90,
     hp: 150,
-    description: "Liverpool's defensive leader."
+    description: "Liverpool's Greatest Defender."
+    },
+    {
+    name: "Cristiano Ronaldo",
+    rarity: "Legendary",
+    attack: 100,
+    hp: 110,
+    description: "The Greatest Of All Time."
+    },
+    {
+    name: "Paolo Maldini",
+    rarity: "Legendary",
+    attack: 90,
+    hp: 125,
+    description: "If I have to make a tackle, then I have already made a mistake."
+    },
+    {
+    name: "Sergio Ramos",
+    rarity: "Legendary",
+    attack: 100,
+    hp: 115,
+    description: "Whoever says Real Madrid are dead is always proved wrong in the long term."
     },
 ];
 
