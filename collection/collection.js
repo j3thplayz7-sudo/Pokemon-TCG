@@ -121,24 +121,32 @@ function displayCollection() {
         cardElement.classList.add("collection-card");
         cardElement.classList.add(card.rarity.toLowerCase());
 
-        cardElement.innerHTML = `
-            <h3>${card.name}</h3>
+        
+    cardElement.innerHTML = `
+        ${card.name === "Virgil van Dijk" ? `
+            <img 
+                src="../images_2/van-dijk.webp.png" 
+                alt="Virgil van Dijk Card"
+                class="collection-card-image"
+            >
+        ` : ""}
 
-            <p class="rarity-label ${card.rarity.toLowerCase()}">
-                ${card.rarity}
-            </p>
+        <h3>${card.name}</h3>
 
-            <p>${card.description}</p>
-            <p>⚔️ ATK: ${card.attack ?? 0}</p>
-            <p>❤️ HP: ${card.hp ?? 0}</p>
+        <p class="rarity-label ${card.rarity.toLowerCase()}">
+            ${card.rarity}
+        </p>
 
-            <div class="card-stats">
-                <span>⚔️ ATK: ${card.attack ?? 0}</span>
-                <span>❤️ HP: ${card.hp ?? 0}</span>
-            </div>
+        <p>${card.description}</p>
 
-            <p><strong>Owned: ${card.quantity}</strong></p>
-        `;
+        <div class="card-stats">
+            <span>⚔️ ATK: ${card.attack ?? 0}</span>
+            <span>❤️ HP: ${card.hp ?? 0}</span>
+        </div>
+
+        <p><strong>Owned: ${card.quantity}</strong></p>
+    `;
+
 
         // Open card details when clicked
         cardElement.addEventListener("click", function() {

@@ -360,6 +360,79 @@ h1 {
 }
 
 
+
+.collection-card-image {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+
+
+/* =====================================
+   CUSTOM FOOTBALL CARD APPEARANCE
+===================================== */
+
+/* Special layout for cards with artwork */
+.collection-card:has(.collection-card-image) {
+    padding: 12px;
+    justify-content: flex-start;
+    gap: 9px;
+    min-height: 460px;
+
+    background: linear-gradient(
+        145deg,
+        #422006,
+        #1e293b,
+        #451a03
+    );
+
+    border: 2px solid #facc15;
+
+    box-shadow:
+        0 0 12px rgba(250, 204, 21, 0.2);
+}
+
+/* Custom card artwork */
+.collection-card-image {
+    width: 100%;
+    max-width: 260px;
+    height: 330px;
+
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+
+    border-radius: 8px;
+
+    /* Helps blend the black image background */
+    mix-blend-mode: screen;
+
+    filter: drop-shadow(
+        0 5px 8px rgba(0, 0, 0, 0.5)
+    );
+}
+
+/* Artwork card title */
+.collection-card:has(.collection-card-image) h3 {
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .collection-card-image {
+        max-width: 220px;
+        height: 290px;
+    }
+}
+
+
+
 /* Popup animation */
 @keyframes popupAppear {
 

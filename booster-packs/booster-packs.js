@@ -60,7 +60,14 @@ const sampleCards = [
         attack: 30,
         hp: 40,
         description: "An expert archer who protects the forest."
-    }
+    },
+    {
+    name: "Virgil van Dijk",
+    rarity: "Legendary",
+    attack: 90,
+    hp: 150,
+    description: "Liverpool's defensive leader."
+    },
 ];
 
 

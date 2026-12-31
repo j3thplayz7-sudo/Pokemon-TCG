@@ -316,16 +316,21 @@ function setupOpponent() {
    PLAYER SETUP
 ================================= */
 
+
 function selectCard(index) {
-    if (battleFinished || battleStarted) return;
+    if (battleFinished) return;
 
     if (index < 0 || index >= playerHand.length) return;
+
+    // During battle, only allow selection on your turn
+    if (battleStarted && (!playerTurn || actionTaken)) return;
 
     selectedCardIndex = index;
 
     displayPlayerHand();
     updateButtons();
 }
+
 
 
 function placeSelectedCard(zone) {
@@ -759,41 +764,49 @@ function attackSelectedCard() {
 }
 
 
+
 /* =================================
-   PLAYER REPLACEMENT
+   REPLACE DEFEATED FIELD CARD
 ================================= */
 
 function replaceSelectedCard() {
+
     if (battleFinished || !playerTurn || actionTaken) return;
 
-    if (selectedBenchIndex === null || !playerBench[selectedBenchIndex]) {
-        setText("battle-message", "Select a card from your Bench first!");
+    if (selectedBenchIndex === null) {
+        setText("battle-message", "Select a card from your bench first!");
         return;
     }
 
     const emptySlot = getEmptyFieldSlot(playerField);
 
     if (emptySlot === -1) {
-        setText("battle-message", "Your Battlefield has no empty slots!");
+        setText("battle-message", "There are no empty field slots!");
         return;
     }
 
-    const card = playerBench.splice(selectedBenchIndex, 1)[0];
+    const replacement = playerBench[selectedBenchIndex];
 
-    playerField[emptySlot] = card;
+    if (!replacement) return;
 
+    // Move the selected card from bench to field
+    playerField[emptySlot] = replacement;
+    playerBench.splice(selectedBenchIndex, 1);
+
+    // Reset selection
     selectedBenchIndex = null;
     selectedAttackerIndex = null;
     selectedTargetIndex = null;
 
+    // Consume the player's action
     actionTaken = true;
-
-    updateAllDisplays();
 
     setText(
         "battle-message",
-        card.name + " moved from your Bench to your Battlefield. Your turn is over!"
+        replacement.name + " entered the battlefield!"
     );
+
+    updateAllDisplays();
 
     setTimeout(() => {
         if (!battleFinished) {
@@ -801,6 +814,93 @@ function replaceSelectedCard() {
         }
     }, 800);
 }
+
+
+
+/* =================================
+   PLAYER REPLACEMENT
+================================= */
+
+
+function placeSelectedCard(zone) {
+
+    if (battleFinished) return;
+
+    if (selectedCardIndex === null) {
+        setText("battle-message", "Select a card from your hand first!");
+        return;
+    }
+
+    // During battle
+    if (battleStarted) {
+
+        if (!playerTurn || actionTaken) return;
+
+        if (zone !== "bench") return;
+
+        if (playerBench.length >= BENCH_LIMIT) {
+            setText("battle-message", "Your Bench is full!");
+            return;
+        }
+
+        const card = playerHand.splice(selectedCardIndex, 1)[0];
+
+        playerBench.push(card);
+
+        selectedCardIndex = null;
+        actionTaken = true;
+
+        setText("battle-message", `${card.name} was placed on your Bench!`);
+
+        updateAllDisplays();
+
+        setTimeout(() => {
+            if (!battleFinished) {
+                startOpponentTurn();
+            }
+        }, 800);
+
+        return;
+    }
+
+    // Initial setup
+    if (zone === "field" && playerField.every(card => card !== null)) {
+        setText("battle-message", "Your Battlefield is full!");
+        return;
+    }
+
+    if (zone === "bench" && playerBench.length >= BENCH_LIMIT) {
+        setText("battle-message", "Your Bench is full!");
+        return;
+    }
+
+    const card = playerHand.splice(selectedCardIndex, 1)[0];
+
+    if (zone === "field") {
+        const slot = getEmptyFieldSlot(playerField);
+        playerField[slot] = card;
+    } else {
+        playerBench.push(card);
+    }
+
+    selectedCardIndex = null;
+
+    displayPlayerHand();
+    updateAllDisplays();
+
+    const fieldCount = playerField.filter(card => card !== null).length;
+    const benchCount = playerBench.length;
+
+    setText(
+        "battle-message",
+        `Setup: ${fieldCount}/2 Battlefield cards and ${benchCount}/3 Bench cards placed.`
+    );
+
+    if (fieldCount === FIELD_LIMIT && benchCount === BENCH_LIMIT) {
+        finishSetup();
+    }
+}
+
 
 
 /* =================================
@@ -1105,17 +1205,22 @@ function finishOpponentTurn() {
 }
 
 
+
 /* =================================
    BUTTON STATES
 ================================= */
 
 function updateButtons() {
+
     const setupControls = getElement("setup-controls");
     const battleControls = getElement("battle-controls");
 
     if (!setupControls || !battleControls) return;
 
+    const canAct = playerTurn && !actionTaken && !battleFinished;
+
     if (!battleStarted) {
+
         getElement("place-field-button").disabled =
             selectedCardIndex === null ||
             playerField.every(card => card !== null);
@@ -1127,8 +1232,6 @@ function updateButtons() {
         return;
     }
 
-    const canAct = playerTurn && !actionTaken && !battleFinished;
-
     getElement("attack-button").disabled =
         !canAct ||
         selectedAttackerIndex === null ||
@@ -1138,6 +1241,11 @@ function updateButtons() {
         !canAct ||
         selectedBenchIndex === null ||
         getEmptyFieldSlot(playerField) === -1;
+
+    getElement("battle-place-bench-button").disabled =
+        !canAct ||
+        selectedCardIndex === null ||
+        playerBench.length >= BENCH_LIMIT;
 
     getElement("end-turn-button").disabled = !canAct;
 }
