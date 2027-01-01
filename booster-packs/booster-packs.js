@@ -48,13 +48,6 @@ const sampleCards = [
         description: "A mysterious user of dark magic."
     },
     {
-        name: "Golden Dragon",
-        rarity: "Legendary",
-        attack: 100,
-        hp: 150,
-        description: "An incredibly powerful mythical creature."
-    },
-    {
         name: "Forest Archer",
         rarity: "Common",
         attack: 30,
@@ -66,7 +59,7 @@ const sampleCards = [
     rarity: "Legendary",
     attack: 90,
     hp: 150,
-    description: "Liverpool's Greatest Defender."
+    description: "We all start from the bottom."
     },
     {
     name: "Cristiano Ronaldo",
@@ -89,6 +82,20 @@ const sampleCards = [
     hp: 115,
     description: "Whoever says Real Madrid are dead is always proved wrong in the long term."
     },
+    {
+    name: "Kylian Mbappe",
+    rarity: "Legendary",
+    attack: 105,
+    hp: 100,
+    description: "We remember the winners."
+    },
+    {
+    name: "Lionel Messi",
+    rarity: "Legendary",
+    attack: 110,
+    hp: 80,
+    description: "Don't try to describe him, just watch him."
+    }
 ];
 
 

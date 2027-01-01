@@ -7,6 +7,8 @@ const CARD_ARTWORK = {
     "Cristiano Ronaldo": "../images_2/cristiano-ronaldo.png",
     "Paolo Maldini": "../images_2/paolo-maldini.png",
     "Sergio Ramos": "../images_2/sergio-ramos.png",
+    "Kylian Mbappe": "../images_2/kylian-mbappe-new.png",
+    "Lionel Messi": "../images_2/lionel-messi.png",
 };
 
 // Store the player's collection
@@ -140,7 +142,9 @@ function displayCollection() {
                     src="${artworkPath}"
                     alt="${card.name} Card"
                     class="collection-card-image ${
-                        card.name === "Cristiano Ronaldo" || card.name === "Paolo Maldini" || card.name === "Sergio Ramos"
+                        card.name === "Cristiano Ronaldo" || card.name === "Paolo Maldini" 
+                        || card.name === "Sergio Ramos" || card.name === "Kylian Mbappe"
+                        || card.name === "Lionel Messi"
                         ? "large-football-artwork"
                         : ""
                     }"
