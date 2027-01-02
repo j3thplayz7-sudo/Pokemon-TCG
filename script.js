@@ -3,7 +3,7 @@
 // =================================
 
 if (localStorage.getItem("myGameCoins") === null) {
-    localStorage.setItem("myGameCoins", "5000");
+    localStorage.setItem("myGameCoins", "0");
 }
 
 
@@ -334,3 +334,175 @@ function closeLevelUpPopup() {
 ================================= */
 
 loadGame();
+
+function checkTutorialWelcome() {
+    const popup = document.getElementById(
+        "tutorial-welcome-popup"
+    );
+
+    if (localStorage.getItem("tutorialInProgress") === "true") {
+        currentTutorialStep = Number(
+            localStorage.getItem("tutorialCurrentStep")
+        ) || 0;
+
+        showScreen("tutorial-screen");
+        displayTutorialStep();
+        return;
+    }
+
+    if (
+        popup &&
+        localStorage.getItem("tutorialWelcomeSeen") === null
+    ) {
+        popup.classList.remove("hidden");
+    }
+}
+
+// Close the welcome popup.
+function closeTutorialWelcome() {
+
+    localStorage.setItem("tutorialWelcomeSeen", "true");
+
+    document.getElementById("tutorial-welcome-popup")
+        .classList.add("hidden");
+}
+
+// =================================
+// TUTORIAL SYSTEM
+// =================================
+
+const tutorialSteps = [
+    {
+        title: "Welcome to My Game!",
+        description:
+            "Welcome to your TCG adventure! Collect cards, build powerful decks, battle NPC trainers and play mini games to earn rewards."
+    },
+    {
+        title: "Booster Packs",
+        description:
+            "Visit Booster Packs to spend your coins and collect new cards. There are Standard, Premium and Special Packs, each with different prices and card possibilities."
+    },
+    {
+        title: "My Collection",
+        description:
+            "Your Collection stores all the cards you have collected. You can search for cards, filter by rarity, sort them and inspect their details."
+    },
+    {
+        title: "Deck Builder",
+        description:
+            "Use the Deck Builder to create your battle deck. Choose your cards carefully. Remember, your deck can contain a maximum of 20 cards."
+    },
+    {
+        title: "Battle",
+        description:
+            "Challenge NPC trainers using your deck. Play your cards, attack your opponent and try to win battles to earn coins."
+    },
+    {
+        title: "Mini Games",
+        description:
+            "Play mini games to test your knowledge and skills. You can earn rewards by doing well. That's the end of the tutorial!"
+    }
+];
+
+let currentTutorialStep = 0;
+
+
+function displayTutorialStep() {
+    const step = tutorialSteps[currentTutorialStep];
+
+    document.getElementById("tutorial-title").textContent =
+        step.title;
+
+    document.getElementById("tutorial-description").textContent =
+        step.description;
+
+    document.getElementById("tutorial-step-counter").textContent =
+        `Step ${currentTutorialStep + 1} of ${tutorialSteps.length}`;
+
+    document.getElementById("tutorial-back-button").disabled =
+        currentTutorialStep === 0;
+
+    document.getElementById("tutorial-next-button").textContent =
+        currentTutorialStep === tutorialSteps.length - 1
+            ? "Complete Tutorial"
+            : "Next";
+
+    localStorage.setItem(
+        "tutorialCurrentStep",
+        currentTutorialStep
+    );
+}
+
+
+function startTutorial() {
+    document.getElementById("tutorial-welcome-popup")
+        .classList.add("hidden");
+
+    localStorage.setItem("tutorialWelcomeSeen", "true");
+    localStorage.setItem("tutorialInProgress", "true");
+
+    currentTutorialStep = Number(
+        localStorage.getItem("tutorialCurrentStep")
+    ) || 0;
+
+    showScreen("tutorial-screen");
+    displayTutorialStep();
+}
+
+
+function nextTutorialStep() {
+    if (currentTutorialStep < tutorialSteps.length - 1) {
+        currentTutorialStep++;
+        displayTutorialStep();
+    } else {
+        completeTutorial();
+    }
+}
+
+
+function previousTutorialStep() {
+    if (currentTutorialStep > 0) {
+        currentTutorialStep--;
+        displayTutorialStep();
+    }
+}
+
+
+function exitTutorial() {
+    localStorage.setItem("tutorialInProgress", "true");
+    showScreen("main-menu");
+}
+
+
+function completeTutorial() {
+    localStorage.setItem("tutorialInProgress", "false");
+    localStorage.setItem("tutorialCompleted", "true");
+
+    // Only prepare rewards if they have never been claimed.
+    if (localStorage.getItem("tutorialRewardsClaimed") !== "true") {
+        localStorage.setItem("tutorialRewardPending", "true");
+    }
+
+    showScreen("main-menu");
+
+    alert(
+        "Tutorial completed! Great job! Visit Booster Packs to receive your rewards."
+    );
+}
+
+
+function replayTutorial() {
+    currentTutorialStep = 0;
+
+    localStorage.setItem("tutorialCurrentStep", "0");
+    localStorage.setItem("tutorialInProgress", "true");
+    localStorage.setItem("tutorialWelcomeSeen", "true");
+
+    showScreen("tutorial-screen");
+    displayTutorialStep();
+}
+
+
+
+// Check whether the welcome popup should appear.
+checkTutorialWelcome();

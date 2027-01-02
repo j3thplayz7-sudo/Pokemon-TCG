@@ -250,6 +250,31 @@ function addCardsToCollection(cards) {
 }
 
 
+// Give tutorial completion rewards
+function giveTutorialRewards() {
+
+    // Give 2,000 Coins
+    playerCoins += 2000;
+    saveCoins();
+    updateCoinDisplay();
+
+    // Give 3 Special Packs (9 cards total)
+    const tutorialCards = [];
+
+    for (let i = 0; i < 3; i++) {
+        const cards = drawRandomCards("special");
+        tutorialCards.push(...cards);
+    }
+
+    // Add all 9 cards to the collection
+    addCardsToCollection(tutorialCards);
+
+    // Save tutorial reward status
+    localStorage.setItem("tutorialRewardsClaimed", "true");
+
+    alert("Tutorial completed! You received 2,000 Coins and 3 Special Packs!");
+}
+
 
 function openPack(packType) {
 

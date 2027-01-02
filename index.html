@@ -282,6 +282,11 @@
 
         </div>
 
+        <button class="menu-button"
+            onclick="replayTutorial()">
+            📖 Replay Tutorial
+        </button>
+
         <button class="back-button" onclick="resetSettings()">
             Reset Settings
         </button>
@@ -292,6 +297,78 @@
         </button>
 
     </div>
+
+
+    <!-- TUTORIAL SCREEN -->
+    <div id="tutorial-screen" class="screen hidden">
+        <div class="tutorial-container">
+
+            <h1>📖 Game Tutorial</h1>
+
+            <p id="tutorial-step-counter">Step 1 of 6</p>
+
+            <h2 id="tutorial-title">Welcome!</h2>
+
+            <p id="tutorial-description">
+                Welcome to your TCG adventure!
+            </p>
+
+            <div class="tutorial-buttons">
+                <button id="tutorial-back-button"
+                    class="back-button"
+                    onclick="previousTutorialStep()">
+                    Back
+                </button>
+
+                <button id="tutorial-next-button"
+                    class="menu-button primary"
+                    onclick="nextTutorialStep()">
+                    Next
+                </button>
+            </div>
+
+            <button class="back-button"
+                onclick="exitTutorial()">
+                Exit Tutorial
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- TUTORIAL WELCOME POPUP -->
+    <div id="tutorial-welcome-popup" class="tutorial-popup hidden">
+
+        <div class="tutorial-popup-content">
+
+            <h1>Welcome to MY GAME!</h1>
+
+            <p>
+                New here? Learn how to collect cards,
+                build decks and battle NPCs!
+            </p>
+
+            <div class="tutorial-rewards">
+                <h3>Complete the tutorial to earn:</h3>
+                <p>🪙 2,000 Coins</p>
+                <p>🎁 3 Special Packs</p>
+            </div>
+
+            <button class="menu-button primary"
+                onclick="startTutorial()">
+                Start Tutorial
+            </button>
+
+            <button class="back-button"
+                onclick="closeTutorialWelcome()">
+                Maybe Later
+            </button>
+
+        </div>
+
+    </div>
+
+
 
     <!-- LEVEL UP POPUP -->
     <div id="level-up-popup" class="level-up-popup">

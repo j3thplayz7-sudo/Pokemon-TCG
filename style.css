@@ -543,8 +543,152 @@ h1 {
     }
 }
 
+/* =================================
+   TUTORIAL SCREEN
+================================= */
+
+.tutorial-container {
+    width: 90%;
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 30px;
+    text-align: center;
+    background: #1e1e2f;
+    border: 2px solid gold;
+    border-radius: 15px;
+    color: white;
+}
+
+.tutorial-container h1 {
+    color: gold;
+    margin-bottom: 20px;
+}
+
+.tutorial-container h2 {
+    margin: 25px 0 15px;
+}
+
+#tutorial-description {
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 90px;
+}
+
+.tutorial-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
 
 
+/* =================================
+   TUTORIAL SCREEN IMPROVEMENTS
+================================= */
+
+.tutorial-container {
+    background: linear-gradient(
+        145deg,
+        #1e293b,
+        #312e81
+    );
+
+    border: 2px solid #facc15;
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    box-shadow: 0 0 25px rgba(250, 204, 21, 0.15);
+}
+
+#tutorial-step-counter {
+    color: #facc15;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+#tutorial-description {
+    color: #cbd5e1;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+#tutorial-back-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* TUTORIAL WELCOME POPUP */
+
+.tutorial-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.85);
+    padding: 20px;
+
+    pointer-events: auto;
+}
+
+/* Make sure hidden popups are actually hidden */
+.tutorial-popup.hidden {
+    display: none !important;
+}
+
+.tutorial-popup-content {
+    position: relative;
+    z-index: 10001;
+
+    width: 90%;
+    max-width: 530px;
+
+    padding: 35px;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #1e293b,
+        #312e81
+    );
+
+    border: 2px solid #facc15;
+    border-radius: 18px;
+
+    box-shadow: 0 0 30px rgba(250, 204, 21, 0.2);
+
+    pointer-events: auto;
+}
+
+.tutorial-popup-content button {
+    position: relative;
+    z-index: 10002;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .tutorial-container {
+        padding: 25px 18px;
+    }
+
+    .tutorial-popup-content {
+        padding: 25px 18px;
+    }
+
+    .tutorial-popup-content h1 {
+        font-size: 27px;
+    }
+}
 /* MOBILE STATISTICS */
 @media (max-width: 600px) {
     .player-stats {
