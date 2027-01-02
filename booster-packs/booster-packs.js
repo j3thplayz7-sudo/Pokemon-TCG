@@ -95,6 +95,13 @@ const sampleCards = [
     attack: 110,
     hp: 80,
     description: "Don't try to describe him, just watch him."
+    },
+    {
+    name: "Jude Bellingham",
+    rarity: "Legendary",
+    attack: 102,
+    hp: 95,
+    description: "The biggest part of leadership is that you lead by example."
     }
 ];
 

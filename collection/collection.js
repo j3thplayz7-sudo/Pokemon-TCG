@@ -9,6 +9,7 @@ const CARD_ARTWORK = {
     "Sergio Ramos": "../images_2/sergio-ramos.png",
     "Kylian Mbappe": "../images_2/kylian-mbappe-new.png",
     "Lionel Messi": "../images_2/lionel-messi.png",
+    "Jude Bellingham": "../images_2/jude-bellingham.png",
 };
 
 // Store the player's collection

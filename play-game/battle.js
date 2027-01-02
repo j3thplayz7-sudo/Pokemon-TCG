@@ -184,10 +184,10 @@ function createOpponentDeck() {
     opponentDeck = [];
 
     const stats = {
-        common: { attack: 20, hp: 60 },
-        rare: { attack: 35, hp: 80 },
-        epic: { attack: 50, hp: 100 },
-        legendary: { attack: 70, hp: 130 }
+        common: { attack: 35, hp: 70 },
+        rare: { attack: 50, hp: 90 },
+        epic: { attack: 60, hp: 100 },
+        legendary: { attack: 99, hp: 200 }
     };
 
     const rarities = ["common", "rare", "epic", "legendary"];
